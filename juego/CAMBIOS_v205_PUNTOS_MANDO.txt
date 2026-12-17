@@ -1,0 +1,1 @@
+v205 · el botón Vista (8) del mando prende/apaga los puntos de misión (como H en teclado y el botón PUNTOS en el celular). prueba_misiones.js: sin errores, guía OK.

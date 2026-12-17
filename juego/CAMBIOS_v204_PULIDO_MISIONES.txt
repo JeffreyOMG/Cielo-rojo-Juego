@@ -1,0 +1,6 @@
+v204 · PULIDO DE MISIONES (06_misiones_del_refugio.js)
+1) Ritmo: cada línea de diálogo dura lo necesario para leerse (≈24 caracteres/seg, mínimo el tiempo original, tope 7,5 s). Las largas del sargento, Laura y Rosa ya no desaparecen antes de poder leerlas.
+2) Variedad: al terminar su misión, la doctora Paz, el sargento, Rosa, don Aurelio, el cocinero, Mariela y Julián dicen 1 de 3 frases (antes repetían siempre la misma).
+3) Pistas que suben de nivel: si vuelves por 3.ª vez a un NPC sin avanzar (fiebre, luz, radio, peluche, cobijas, latas, carta), añade «Si te perdés, abrí el mapa (M): los puntos amarillos marcan dónde está».
+4) Aviso único la primera vez que aparecen los puntos: «Los puntos amarillos marcan tu objetivo · H los oculta · M abre el mapa».
+No se tocó la dificultad de los objetos ni el orden de las misiones. prueba_misiones.js: 7/7 + sótano, sin errores, guía OK.

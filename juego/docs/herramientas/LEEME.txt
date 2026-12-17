@@ -1,0 +1,57 @@
+Herramientas de auditoría (v78). Requieren Node y Python 3; no forman parte del juego.
+
+1) python3 build.py                                  (compila dist/)
+2) node docs/herramientas/auditoria_geometria.js     (ejecuta World.build con piezas simuladas; escribe /tmp/boxes.json y /tmp/prods.json)
+3) python3 docs/herramientas/auditoria_cajas.py 25 40       (caras coplanares y atravesamientos entre cajas; args: líneas a mostrar)
+4) python3 docs/herramientas/auditoria_productos.py         (productos que atraviesan estructuras, entre sí o sin apoyo)
+5) python3 docs/herramientas/simulacion_persecucion.py      (simula la persecución final: ¿alcanza la sombra falsa a un jugador razonable?)
+
+Límites: solo ven cajas box(...) y productos stat(...); no ven mallas con Toon.make (esferas, cilindros, lathe), vehículos ni NPC.
+
+6) node docs/herramientas/prueba_controles.js       (prueba el módulo INPUT: esquemas sin botones repetidos, migración de ajustes guardados, textos/iconos por dispositivo)
+   El simulador de la persecución (simulacion_persecucion.py) usa la ruta v80: avenida al sur + calle transversal al este (~75 m).
+
+7) node docs/herramientas/prueba_guardado.js         (fragmento de puntos de control de la historia, con entorno simulado)
+9) node docs/herramientas/prueba_inventario.js     (v118: barra de inventario, bolsillos de 2 lugares, cajas de comida, prioridad de la historia)
+10) node docs/herramientas/prueba_mentirosos.js    (v118: los vecinos que mienten: cuándo aparecen y cuándo se revelan)
+    Nota: prueba_guardado.js ya tenía 5 fallas desde v117 (su simulacro quedó viejo); no son de v118.
+
+8) node docs/herramientas/prueba_menu_guardado.js    (menú real con DOM simulado: guardar punto, CONTINUAR retoma, REJUGAR borra el punto)
+
+11) node docs/herramientas/prueba_nivel4.js          (v162 · paso 3: nivel 4 a fondo — rampas de los 2 lados subiendo y bajando, los 10 consultorios (puerta, paredes, vidriera, fondo), baranda del atrio en todo el borde, puentes, bordes de la cubierta, personajes; llaves y guardias intactos)
+
+12) node docs/herramientas/prueba_escaleras_electricas.js   (v163 · las 6 escaleras eléctricas del mall: 2 carriles por tramo, SUBE (z>0) y BAJA (z<0); comprueba que la escalera lleva a Fede a ~0,9 m/s hasta el otro piso en los 2 sentidos, que lo suelta en el descanso, que no lo mueve fuera del carril y que los escalones se mueven en sentidos contrarios)
+
+13) node docs/herramientas/prueba_timewarp.js   (v164 · motor/timewarp.js: mantener una tecla/botón/dedo DURANTE una cinemática acelera el tiempo ×5; fuera de cinemática, en pausa o con una tecla apretada antes de que empiece no acelera; setTimeout/setInterval/clear* siguen andando)
+
+14) node docs/herramientas/prueba_anexo_rotonda.js   (v172 · parte 1 del anexo: llegar a pie por la plaza y el corredor, vuelta a la rotonda, entrar a las 4 alas, muros y fuente frenan; en v173 la valla de obra ya no existe)
+
+15) node docs/herramientas/prueba_anexo_alas.js   (v173 · parte 2 del anexo: 3 circuitos y la vuelta al perímetro con la colisión real, paredes/tapas/diagonales frenan, relleno por celdas: todo el corredor es alcanzable, el interior queda sellado y ningún ala es un callejón sin salida; 51 comprobaciones)
+
+16) node docs/herramientas/prueba_anexo_niveles.js   (v174 · parte 3 del anexo: sube y baja a pie por las 2 escaleras eléctricas, anillo y puentes de los niveles 2 y 3, barandas frenan, ascensores panorámicos con puertas que solo abren con la cabina; 37 comprobaciones)
+
+17) node docs/herramientas/prueba_anexo_locales.js   (v175 · parte 4 del anexo: 21 locales + 3 anclas + 10 islas; no se pisan ni invaden la rotonda, a cada local se entra por la puerta con la colisión real, paredes del fondo y costados frenan, los quioscos no tapan el eje; 63 comprobaciones)
+
+18) node docs/herramientas/prueba_anexo_comidas.js   (v176 · parte 5 del anexo: salón de comidas con 8 puestos, 15 mesas, estación de bandejas y 2 baños; se entra por todo el frente, se llega a cada puesto, mostradores y mesas frenan, baños sellados, salón sin fugas; 48 comprobaciones)
+
+19) node docs/herramientas/prueba_anexo_cine.js   (v177 · parte 6 del anexo: fachada, lobby, boletería, dulcería, control de boletos como único paso (se prueba bloqueando la puerta), baños y 8 salas con 12 filas escalonadas; se sube a 3 m por los pasillos, butacas y paredes frenan; 96 comprobaciones)
+
+20) node docs/herramientas/prueba_anexo_servicios.js   (v180 · parte 7 del anexo: 9 cajeros, 2 baños en el pasillo oeste, mobiliario, 17 personas sin quedar dentro de nada, dependientes dentro de su local; 46 comprobaciones)
+
+21) node docs/herramientas/prueba_anexo_completo.js   (v180 · recorrido del anexo de punta a punta sin teletransportes: plaza → rotonda → niveles → alas → comidas → baños → cine → rotonda → salida)
+
+(v181) node docs/herramientas/prueba_anexo_conexion.js   (parte 8 del anexo: la pasarela de 95 m entre el pasillo norte del anexo y la rotonda NOROESTE del atrio; camina y rellena por celdas con la colisión real, paredes y jambas frenan, ida y vuelta anexo ⇄ atrio, con tapón no se pasa)
+    prueba_rotondas.js y prueba_anexo_alas.js tapan ese vano con un tapón para seguir midiendo lo suyo.
+(v182) node docs/herramientas/prueba_anexo_locales_niveles.js   (parte 9 del anexo: los 11 locales de los niveles 2 y 3 de la rotonda; caben sin tapar escaleras, ascensores, puentes ni bocas; se sube a pie y se llega a la puerta de cada uno, se entra hasta el fondo y se sale; paredes y frente frenan; colisión solo en su nivel; dependientes dentro de su local; ~45 s)
+
+
+21) node docs/herramientas/prueba_rotondas_niveles.js   (v184 · las 5 rotondas y sus pasarelas en los pisos 1, 2 y 3: a pie desde la galería del atrio por los 6 vanos, todo el eje, puertas de los 40 locales por piso, manzana y vano al anexo cerrados, sellado, piso bajo todo el recorrido, colisiones con altura; tarda ~2 min)
+
+22) node docs/herramientas/prueba_anexo_vida.js   (v186 · público y proyección en las 8 salas del cine, comensales sentados con bandeja en la zona de comidas)
+
+25) node docs/herramientas/prueba_rejilla_colisiones.js   (v189 · la rejilla world.colNear da EXACTAMENTE el mismo resultado que recorrer todas las cajas; puertas, ascensores y apagón; ~1 min)
+26) node docs/herramientas/prueba_agrupar_estatico.js   (v189 · StaticBatch v189 = v188 bit a bit; necesita three r128: npm i three@0.128.0 aquí, o THREE_PATH=...)
+    prueba_misiones.js y prueba_puesto_de_control.js (v189): arregladas (esperaban bound.x === 1300; ahora 1700).
+
+(v192) node docs/herramientas/prueba_entradas_norte.js   (las 2 Entradas Norte: túnel y vestíbulo se caminan con la colisión real, las puertas de vidrio sellan, ningún local tapa el túnel, guardia y cajero; prueba_rotondas.js ya admite el túnel y el vestíbulo en su prueba de «sellado»)
+(v193) node docs/herramientas/prueba_sotano.js   (sótano bajo la Galería Suroeste: baja y sube por las 2 escaleras con groundAt y los colliders reales, y comprueba lo que frena y lo que no)

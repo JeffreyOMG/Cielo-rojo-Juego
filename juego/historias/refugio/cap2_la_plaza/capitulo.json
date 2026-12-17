@@ -1,0 +1,50 @@
+{
+  "n": 2,
+  "titulo": "La Plaza",
+  "sub": "Prueba · llega hasta la decisión",
+  "listo": true,
+  "pagina": "capitulo2.html",
+  "titulo_pagina": "REFUGIO YA · Capítulo 2 · La Plaza",
+  "titulo_intro": "CAPÍTULO 2 · LA PLAZA",
+  "intro": false,
+  "reanuda_en_punto_de_control": false,
+  "personajes_previos": [
+    "cap1_el_trebol"
+  ],
+  "fases": {
+    "c2_ride": "La calle muerta",
+    "c2_radio": "La radio",
+    "c2_decide": "La decisión",
+    "c2_end": "Continuará…"
+  },
+  "orden_fases": [],
+  "completa_en_fase": null,
+  "puntos_de_control": {},
+  "finales": {
+    "plaza": "Fueron a la plaza, hacia la luz del refugio.",
+    "salir": "Dejaron la ciudad atrás, rumbo al puente del norte."
+  },
+  "fin": {
+    "demora_ms": 700,
+    "permite_seguir": false,
+    "stats": [
+      {
+        "etiqueta": "tu decisión",
+        "valores": {
+          "plaza": "La plaza"
+        },
+        "otro": "Salir de la ciudad"
+      }
+    ]
+  },
+  "herramientas": [
+    "prueba_mall_interior.js",
+    "prueba_mall_recorrible.js",
+    "prueba_nivel4.js",
+    "prueba_anexo_rotonda.js",
+    "prueba_escaleras_y_baldosa.js",
+    "prueba_puesto_de_control.js",
+    "prueba_rejilla_colisiones.js",
+    "prueba_misiones.js"
+  ]
+}

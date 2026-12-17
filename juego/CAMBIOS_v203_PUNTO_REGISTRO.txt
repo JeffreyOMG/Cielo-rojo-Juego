@@ -1,0 +1,1 @@
+v203 · el primer paso (anotarse en el REGISTRO) también lleva punto ◆, flecha y entrada en la guía/mapa (antes la guía no mostraba nada hasta registrarse).

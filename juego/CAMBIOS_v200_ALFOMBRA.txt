@@ -1,0 +1,2 @@
+v200 · Alfombra de los cuartos (dormitorios, enfermería/oficinas y demás 'cots', 'desk', 'beds'): estaba a 0,8–1,8 m del piso por argumentos cambiados en 02_mall_recorrible.js (lado y altura). Ahora queda en el piso, delante de las camas/escritorios (lado ≈ −1, altura 0,05, fondo 1,4), sin colisión.
+  Pruebas: prueba_misiones OK · prueba_mall_recorrible igual que v198 (solo «las 6 canchas», que ya fallaba) · recorrido de los locales sin problemas. Sin ver en navegador.

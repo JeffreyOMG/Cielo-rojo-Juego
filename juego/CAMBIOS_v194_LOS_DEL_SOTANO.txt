@@ -1,0 +1,8 @@
+v194 · LOS DEL SÓTANO — misión opcional (sobrevivientes escondidos, «la otra voz»)
+- Nuevo: trama/04_decision/09_los_del_sotano.js (createBasementAct).
+- Cambios mínimos: 06_misiones_del_refugio.js (2 ganchos), 05_explorar_el_mall.js (3 líneas + diálogo de Laura).
+- Se abre cuando termina «La otra voz». Escuchar barricada → llave del candado (cerca del vigilante) → abrir → conversación con Marta, Tomás, Lucía y don Gilberto.
+- Opcional: no afecta MISIONES x/7 ni el cierre. Sin luces nuevas. Barricada de ~30 cajas (no se funden).
+- Prueba: docs/herramientas/prueba_misiones.js (incluye el sótano) y prueba_sotano.js: OK.
+- NO se vio en navegador. Mirar: que la barricada quede pegada al muro oeste sin atravesar carros, que los 4 NPC se vean bien en la oscuridad, y el texto de la guía.
+- Posibles siguientes pasos: que los sobrevivientes suban al refugio, rampa de carros, o una escena de Sombras en el sótano.

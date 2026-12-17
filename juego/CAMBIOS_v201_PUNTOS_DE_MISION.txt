@@ -1,0 +1,15 @@
+v201 · PUNTOS DE MISIÓN (ver dónde está cada cosa)
+Base: v198 + los cambios de v199 (locales propios) y v200 (alfombra).
+
+1) Puntos en pantalla (06_misiones_del_refugio.js)
+   · Rombo ◆ amarillo sobre el objetivo principal y rombos celestes sobre los 2 siguientes (los mismos 3 de la GUÍA). Se ven por encima de paredes y pisos.
+   · Si el objetivo queda fuera de la vista (o detrás), una flecha ➤ en el borde de la pantalla apunta hacia dónde girar. Cada punto muestra nombre, distancia y «▲ sube / ▼ baja al piso X».
+   · Tecla H (o el botón «PUNTOS» bajo la guía) prende y apaga los puntos; queda guardado en el navegador.
+   · Se ocultan solos con el mapa abierto, en pausa y en escenas.
+2) Objetos de misión más visibles
+   · Haz de luz de 3,2 m (antes 1,6 m, muy fino) + haz ancho tenue + aro pulsante en el piso + halo más grande.
+3) Gente con la que hay que hablar
+   · Rombo dorado 3D flotando sobre la cabeza del NPC que es objetivo (sigue a la persona si se mueve).
+4) Mapa (08_mapa_del_mall.js, 05_explorar_el_mall.js)
+   · ◆ numerado (1-3) pulsante en el lugar exacto del objetivo, con su nombre; marca ◆ en la pestaña del piso donde hay objetivos; «◆ Misión» en la leyenda.
+5) Prueba: docs/herramientas/prueba_misiones.js (mock ampliado: RingGeometry, OctahedronGeometry, matrices de cámara) → 7/7 misiones + sótano, sin errores, guía OK.

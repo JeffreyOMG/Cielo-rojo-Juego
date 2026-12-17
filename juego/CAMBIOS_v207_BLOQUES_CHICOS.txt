@@ -1,0 +1,6 @@
+v207 · OPTIMIZAR EL MALL (2.ª pasada): bloques chicos
+Nuevo en StaticBatch (opts.mergeSmall, solo para el mall): los bloques OPACOS con menos de 3.000 triángulos se juntan con los de la misma clave (material · página de atlas) de las zonas vecinas, en zonas 2×2×2 más grandes. Lo que pesa ahí es la llamada de dibujo, no los triángulos. Los bloques grandes siguen en zona fina (buen recorte por frustum); los vidrios no se tocan (orden de mezcla).
+Medido (docs/herramientas/medir_llamadas_mall.js, three.js real, 300 vistas, recorte del motor): llamadas por vista p50 466 → 346 · p90 701 → 492 · máx 934 → 644. Bloques 1280 → 851.
+Acumulado desde la v205: p50 653 → 346 (-47 %) · p90 1036 → 492 (-52 %) · máx 1409 → 644 (-54 %).
+Probado: agrupar_estatico TODO OK · mall_interior OK · misiones sin errores. Umbrales probados: 1.000 (368/525/693), 3.000 (346/492/644, elegido), 10.000 (336/475/616 pero más triángulos por vista).
+Para apagarlo: quitar mergeSmall de la llamada a StaticBatch.run en mundo/07_cierre/01_horizonte_animacion_y_api.js.

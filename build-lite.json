@@ -1,0 +1,20 @@
+{
+  "productName": "Cielo Rojo 3D Lite",
+  "files": [
+    "electron/**",
+    "package.json",
+    "juego/**/*",
+    "!juego/docs/**",
+    "!juego/historias/**",
+    "!juego/**/*.{bat,py}",
+    "!juego/CAMBIOS_*",
+    "!juego/motor/pagina.tpl.html",
+    "!juego/assets/voz/**"
+  ],
+  "nsis": {
+    "artifactName": "Cielo-Rojo-3D-Lite-Instalador-${version}.${ext}"
+  },
+  "portable": {
+    "artifactName": "Cielo-Rojo-3D-Lite-Portatil-${version}.${ext}"
+  }
+}

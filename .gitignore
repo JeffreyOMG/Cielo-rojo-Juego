@@ -1,0 +1,14 @@
+node_modules/
+salida-exe/
+paquetes/
+.ofuscado_backup/
+
+# Herramientas solo para esta PC: no deben subirse al repositorio de GitHub
+INSTALAR_DEPENDENCIAS.bat
+PUBLICAR_GITHUB.bat
+COMO_SUBIR_A_GITHUB.md
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db

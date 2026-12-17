@@ -1,0 +1,23 @@
+v193 · PARQUEADERO SUBTERRÁNEO (sótano) — plano del cliente
+============================================================
+QUÉ SE HIZO
+- Sótano 1 bajo la Galería Suroeste: x −203,2 … −105,2 · z −59 … −25,9 · piso a y = −4,6 · losa del techo a −0,3. Archivo nuevo mundo/06_interior/30_sotano.js (SOTANO, sotanoRestar, sotanoTilePlane, nxSotano).
+- 2 escaleras desde el pasillo central de la galería (z −37 … −33,8): ESCALERA OESTE (arriba en x −191,8, baja hacia el oeste) y ESCALERA ESTE (arriba en x −121, baja hacia el este). 9,2 m de largo, pendiente 0,5, 20 peldaños, pasamanos de latón, rótulo «PARQUEADERO ▾ SÓTANO 1» colgado arriba y rótulo de «ESCALERA … · GALERÍA» abajo.
+  La parte alta (6,4 m) tiene pared a los dos lados y tapa en el extremo de abajo (no se cae al hueco desde la galería); la parte baja (2,8 m) queda bajo la losa con los costados abiertos para salir a la vía.
+- Adentro: piso pintado (una sola textura: asfalto, 4 hileras de bahías A/B/C/D numeradas, flechas de la vía), 18 columnas con franja amarilla y negra, ~40 carros estacionados (con colisión), 24 luminarias emisivas (sin luces puntuales), rótulos «SÓTANO 1 · PARQUEADERO», aviso de altura máxima y un vigilante (NPC) que explica que la rampa de carros está tapada.
+- Galería Suroeste: la baldosa deja los huecos de las escaleras (28_galeria_suroeste.js).
+- MOTOR: groundAt (02_mall_recorrible.js) entiende pisos con sub:'ramp' (parte alta de la escalera: siempre vale y manda sobre y = 0) y sub:'deep' (piso del sótano y parte baja: solo valen si ya estás abajo, y < −1). Así arriba nadie se hunde por la losa y abajo no hay suelo falso en y = 0.
+- Todas las colisiones del sótano llevan y0/y1 propios: no frenan en la planta baja, y las de la planta baja (jardineras, locales) no frenan abajo.
+- MAPA (planta baja): las 2 escaleras en amarillo con su rótulo y la etiqueta «PARQUEADERO SUBTERRÁNEO · SÓTANO 1».
+
+PRUEBAS
+- Nueva: docs/herramientas/prueba_sotano.js → TODO OK (baja y sube por las dos escaleras con la física real, sale por el costado abierto, recorre la vía por debajo de las jardineras, arriba el piso sigue a y = 0, frenan las paredes laterales, la tapa, los muros, una columna y un carro, 65 colisiones con altura propia).
+- Siguen en TODO OK: entradas_norte, rotondas, anexo_plaza, anexo_completo, anexo_servicios, anexo_cajeros, rejilla_colisiones, misiones (y anexo_alas / anexo_rotonda / anexo_niveles / rotondas_niveles de la v192, sin cambios en lo que tocan).
+- prueba_mall_recorrible.js: la misma falla de v191 («las 6 canchas», 5/6); no es de esta versión.
+
+NO VISTO
+- No se vio en un navegador. Pendiente mirar: que el hueco de la baldosa y de la losa coincidan, el paso de la escalera (el piso cambia de golpe al salir por el costado: hasta 1,4 m, suavizado por el motor), y la oscuridad del sótano (solo luz ambiente + paneles emisivos).
+
+PENDIENTE
+- Pisos de arriba del anexo (alas, pasillos y locales de planta baja: 200 locales, 338 muebles, 100 NPC, 11.176 colisiones en todo el mall). Se recomienda hacerlo por partes (un ala primero, medir FPS).
+- Rampa de carros desde la avenida (hoy el sótano se entra solo por las escaleras).

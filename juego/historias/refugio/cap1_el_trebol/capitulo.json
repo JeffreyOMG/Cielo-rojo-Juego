@@ -1,0 +1,108 @@
+{
+  "n": 1,
+  "titulo": "El Trébol",
+  "sub": "Un día normal",
+  "listo": true,
+  "pagina": "index.html",
+  "titulo_pagina": "REFUGIO YA · Capítulo 1",
+  "titulo_intro": "CAPÍTULO 1 · EL TRÉBOL",
+  "intro": true,
+  "reanuda_en_punto_de_control": true,
+  "personajes_previos": [],
+  "fases": {
+    "arrive": "Llegada",
+    "greet": "Con Lucho",
+    "luchoTalk": "Con Lucho",
+    "phone": "El teléfono",
+    "register": "Caja 3",
+    "serve": "Caja 3",
+    "rosa": "Caja 3",
+    "pay": "Caja 3",
+    "checkoutUI": "Caja 3",
+    "paid": "Caja 3",
+    "alert": "La alerta",
+    "chaos": "El pánico",
+    "toBodega": "El pánico",
+    "insideChaos": "La bodega",
+    "beto": "La bodega",
+    "decide": "La decisión",
+    "ending": "El final",
+    "street": "La calle",
+    "toPharmacy": "La farmacia",
+    "pharmacyTalk": "La farmacia",
+    "pharmacy": "La farmacia",
+    "medTaken": "La farmacia",
+    "leavePharmacy": "La farmacia",
+    "bodegaBlocked": "La bodega",
+    "searchExit": "La bodega",
+    "hideCut": "La escondida",
+    "shadowsIn": "El escape",
+    "exitAlley": "El callejón",
+    "medDone": "La farmacia",
+    "busCut": "El bus",
+    "runCar": "La huida",
+    "busEnd": "Continuará…"
+  },
+  "orden_fases": [
+    "arrive",
+    "greet",
+    "luchoTalk",
+    "phone",
+    "register",
+    "serve",
+    "rosa",
+    "pay",
+    "checkoutUI",
+    "paid",
+    "alert",
+    "chaos",
+    "toBodega",
+    "insideChaos",
+    "beto",
+    "decide",
+    "ending",
+    "bodegaBlocked",
+    "searchExit",
+    "hideCut",
+    "shadowsIn",
+    "exitAlley",
+    "street",
+    "toPharmacy",
+    "pharmacyTalk",
+    "pharmacy",
+    "medTaken",
+    "medDone",
+    "leavePharmacy",
+    "busCut",
+    "runCar",
+    "busEnd"
+  ],
+  "completa_en_fase": "busEnd",
+  "puntos_de_control": {
+    "calle": "La calle",
+    "farmacia": "La farmacia",
+    "medicina": "Medicamento conseguido"
+  },
+  "finales": {
+    "keep": "No abriste la puerta. Todos siguen con vida.",
+    "open": "Abriste la puerta. Lucho ya no está."
+  },
+  "fin": {
+    "demora_ms": 9500,
+    "permite_seguir": true,
+    "stats": [
+      {
+        "etiqueta": "la puerta",
+        "valores": {
+          "open": "Abriste"
+        },
+        "otro": "No abriste"
+      }
+    ]
+  },
+  "herramientas": [
+    "prueba_guardado.js",
+    "prueba_inventario.js",
+    "prueba_mentirosos.js"
+  ]
+}

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>REFUGIO YA · Capítulo 2 (directo)</title>
+<style>html,body{margin:0;height:100%;background:#0b0306;color:#f4efe2;font:600 18px Arial,sans-serif;display:flex;align-items:center;justify-content:center}</style></head>
+<body>Cargando el capítulo 2…
+<script>
+// Salta el menú: crea la partida 1 (si no hay) y le pide a capitulo2.html que arranque solo (después: pulsá una tecla / clic para capturar el ratón).
+try {
+  var K = 'refugio.saves.v1', s = JSON.parse(localStorage.getItem(K) || 'null');
+  if (!Array.isArray(s) || s.length !== 3) s = [null, null, null];
+  if (!s[0] || s[0].story !== 'refugio') s[0] = { story: 'refugio', chapter: 2, done: {}, label: null, playSec: 0, created: Date.now(), updated: Date.now(), introSeen: true };
+  s[0].chapter = 2; s[0].updated = Date.now(); delete s[0].cp;
+  localStorage.setItem(K, JSON.stringify(s));
+  sessionStorage.setItem('refugio.goto', JSON.stringify({ slot: 0, chapter: 2, story: 'refugio', auto: true }));
+} catch (e) {}
+location.replace('capitulo2.html');
+</script></body></html>

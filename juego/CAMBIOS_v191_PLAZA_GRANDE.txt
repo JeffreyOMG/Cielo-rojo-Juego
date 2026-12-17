@@ -1,0 +1,30 @@
+v191 · ENTRADA OESTE (anexo «Plaza de las Américas» pegado al atrio, según el plano del cliente)
+====================================================================================================
+PEDIDO: unir la rotonda con la Plaza Central, todo conectado y relleno, sin espacios; metro afuera. Plano de referencia: «ENTRADA OESTE» de 24 m, «ANEXO +15 m AL ESTE · PEGADO AL ATRIO», «NUEVO · GALERÍA SUROESTE», pasarelas de 12 m.
+
+QUÉ CAMBIÓ
+- ANEXO: cx −349 → −275 (+74 m hacia el atrio). El cine (u 68) llega a x −207.
+- SALÓN «ENTRADA OESTE» (13_anexo_entrada.js): 24 m de ancho (z ±12), de la rotonda (x ≈ −245) al muro oeste del atrio (x −170). Piso único de baldosa, techo continuo (la losa de la terraza + una losa igual hasta la rotonda), 12 columnas, vidrio en los dos costados, palmeras, bancas, materas, directorios, letreros y gente. Detrás del vidrio, césped (relleno).
+- PORTAL en el muro oeste del atrio (planta baja, z ±8, alto 7,4 m, marco de latón): MALL.PORTAL en 01_mall_cuatro_pisos.js, colisión en 02_mall_recorrible.js. Detrás queda la Plaza de las Flores del atrio.
+- Se quitaron: fachada, corredor abovedado, plaza exterior con bahías, y el volumen macizo bajo la terraza (04_terraza_oeste.js).
+- GALERÍA SUROESTE (28_galeria_suroeste.js, NUEVA): 100 × 44 m, solo planta baja, techo a 5 m (el puente de la terraza pasa por encima). x −204 … −104, z −62 … −17,3 + vestíbulo. 3 jardineras de 60 m, 10 locales (MODA CASUAL, DEPORTES, FARMACIA, BELLEZA, ACCESORIOS al norte; ZAPATERÍA, TIENDA INFANTIL, HOGAR, LIBRERÍA, ÓPTICA al sur). Entradas: abertura de 14 m en el vidrio sur del salón, vano de la pasarela del anexo y puerta de 12 m al parqueadero.
+- PASARELAS cortas (23_anexo_conexion.js, vuelve): ~20 m del pasillo norte del anexo a NOROESTE y del pasillo sur a la Galería Suroeste (vanos de 8 m en las tapas este).
+- PARQUEADERO corrido 16 m al este (x −202 … −122) para no chocar con el cine; puente sin apoyos (cruza sobre el techo de la galería).
+- METRO y AVENIDA OESTE al EXTERIOR (07_exterior_bogota.js): avenida en x −374 (antes −234; estaba comentada y no se dibujaba) y viaducto/estación en x −400 (al oeste del anexo, que llega a x ≈ −341). Las avenidas norte y sur arrancan en la avenida oeste.
+- Mapa del mall (08_mapa_del_mall.js): dibuja salón, Galería Suroeste, pasarelas, avenida y metro nuevos.
+
+NO HECHO (pendiente): pegar entre sí las galerías-rotonda del atrio (siguen unidas por pasarelas de v179).
+
+PRUEBAS
+- Nueva: docs/herramientas/prueba_anexo_plaza.js (recorrido atrio ⇄ rotonda ⇄ galería suroeste ⇄ pasarelas ⇄ parqueadero con la colisión real; piso a ras; bordes; metro y avenida). Reemplaza a prueba_anexo_conexion.js.
+- Actualizadas: prueba_anexo_alas, prueba_anexo_rotonda, prueba_anexo_completo, prueba_rotondas, prueba_rotondas_niveles.
+
+ACTUALIZACIÓN v191b
+- ENTRADA OESTE = PASILLO GRANDE INTERIOR con 11 LOCALES (13_anexo_entrada.js): se quitaron los vidrios y el césped de atrás; paredes macizas a los dos lados, 6 locales al norte (JUGUETERÍA ARCO IRIS, CAFÉ DEL SALÓN, HELADOS LUNA, LIBRERÍA LA ESQUINA, JOYERÍA ORO, MODA URBANA) y 5 al sur (ZAPATERÍA ANDINA, TECNOPLAZA, DROGUERÍA SALUD, ÓPTICA VISTA, CELULARES YA), columnas delante de los locales y calle central libre de 20 m.
+- MAPA (08_mapa_del_mall.js): relleno beige («todo relleno, sin espacios negros»), borde verde, calles, árboles, metro rojo, rótulos de entradas con flecha (ESTE, PRINCIPAL, OESTE, PARQUEADERO), locales de la Galería Suroeste y del pasillo; los pisos 1, 2 y 3 llevan el mismo relleno y entorno (más tenue).
+- PENDIENTE: ENTRADA NORTE (x2) y parqueadero subterráneo de autos (existen en el plano, no en el 3D).
+
+ACTUALIZACIÓN v191c · MISIONES: «dónde ir» y que funcionen
+- GUÍA DE OBJETIVO en pantalla (06_misiones_del_refugio.js, 07_el_apagon.js): debajo del objetivo aparecen hasta 3 líneas «↗ 32 m · ▲ sube al piso 2 · antipiréticos · FARMACIA» con flecha relativa a hacia dónde mira el jugador, distancia, si hay que subir/bajar de piso y qué hay que hacer. Se actualiza 4 veces por segundo. Cubre las 3 misiones principales (fiebre de Benja, luz, la otra voz), los 4 favores (primero lo que ya está en curso y, si no hay, quién ofrece cada favor), el cierre con Laura y todo el apagón (salida, bidones, camión generador y cuerda, sargento). Los objetos que ya se agarraron o aún no aparecen no se guían.
+- La prueba prueba_misiones.js: reintenta el camión/sargento si una Sombra agarra al jugador justo en un tirón de la cuerda (antes fallaba ~1 de cada 2 corridas por azar, también en la versión anterior) y exige que la guía aparezca en al menos el 60 % de los pasos (hoy 43 de 44).
+- Las misiones no usan la geometría del anexo (viven en el atrio y sus pisos), así que el movimiento del anexo no las afecta.

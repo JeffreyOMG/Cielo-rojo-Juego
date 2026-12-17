@@ -1,0 +1,127 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:Arial,Helvetica,sans-serif}#game,#game canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#crosshair{position:fixed;left:50%;top:50%;width:9px;height:9px;margin:-4px 0 0 -4px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 2px #000;pointer-events:none}#prompt{position:fixed;left:50%;top:57%;transform:translateX(-50%);padding:8px 13px;background:rgba(0,0,0,.78);color:#fff;font:16px Arial,sans-serif;border-radius:4px;display:none;pointer-events:none;white-space:nowrap}#tag{position:fixed;left:12px;top:12px;padding:7px 10px;font: bold 13px Arial,sans-serif;color:#fff;background:rgba(0,0,0,.55);border-radius:3px;pointer-events:none}#overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,12,16,.78);z-index:20}.card{background:#f7f7f7;border:1px solid #aaa;border-radius:8px;padding:24px 30px;text-align:center;max-width:680px;width:min(92vw,680px);box-shadow:0 12px 40px #0008}.card h1{margin:0 0 8px;font:bold 38px Arial,sans-serif;color:#178348;letter-spacing:1px}.card p{margin:6px 0 14px;font:16px Arial,sans-serif;color:#222}.card ul{list-style:none;margin:0;padding:0 0 14px;font:15px Arial,sans-serif;color:#222;text-align:left}.card li{padding:5px 0;border-bottom:1px solid #e3e3e3}.card b{display:inline-block;min-width:100px;color:#176c3d}.cols{display:flex;gap:35px;justify-content:center;flex-wrap:wrap}.cols ul{min-width:210px}.card li.h{font-weight:bold;text-align:left;color:#176c3d;border-bottom:2px solid #176c3d}.card button,.phone button{font: bold 15px Arial,sans-serif;background:#18864b;color:#fff;border:0;border-radius:5px;padding:11px 18px;cursor:pointer}.card button:hover,.phone button:hover{background:#116a3a}.card .hint{margin:12px 0 0;font:13px Arial,sans-serif;color:#555}#subtitle{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);max-width:85vw;text-align:center;font:20px/1.35 Arial,Helvetica,sans-serif;color:#fff;text-shadow:1px 2px 3px #000, -1px -1px 2px #000;display:none;pointer-events:none}#subtitle small{display:block;font: bold 14px Arial,sans-serif;color:#fff;margin-bottom:4px;text-shadow:1px 2px 3px #000}#objective{position:fixed;left:16px;bottom:18px;max-width:min(360px,calc(100vw - 32px));padding:9px 12px;background:rgba(0,0,0,.62);border-left:3px solid #fff;color:#fff;font:14px/1.4 Arial,sans-serif;pointer-events:none}#objective b{display:block;color:#ddd;font-size:10px;letter-spacing:1px;margin-bottom:3px}#objective span{font-size:14px}#storyToast{position:fixed;top:12%;left:50%;transform:translateX(-50%);max-width:min(650px,90vw);padding:10px 15px;background:rgba(0,0,0,.78);color:#fff;font:15px Arial,sans-serif;text-align:center;display:none;pointer-events:none}.phone{position:fixed;right:5%;bottom:3%;width:310px;height:min(570px,88vh);background:#17191d;border:7px solid #090a0b;border-radius:30px;padding:12px;color:#fff;box-shadow:0 12px 35px #0009;font-family:Arial,sans-serif;z-index:30;display:flex;flex-direction:column}.phone.hidden{display:none}.phoneTop{font-size:11px;color:#eee;display:flex;justify-content:space-between;padding:2px 5px}.phoneBrand{display:flex;align-items:center;justify-content:space-between;padding:12px 5px;font-weight:bold}.phoneBack{font-size:12px!important;padding:6px 9px!important}.phoneHome{background:linear-gradient(160deg,#243c56,#46627a);border-radius:17px;flex:1;padding:20px 14px 10px;display:flex;flex-direction:column}.phoneDate{text-align:center;font-size:13px;margin:2px 0 22px;color:#fff}.appGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px}.app{display:flex;flex-direction:column;align-items:center;gap:5px;background:none!important;color:#fff!important;padding:0!important;font:12px Arial,sans-serif!important;box-shadow:none!important}.appIcon{width:49px;height:49px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:25px;color:#fff;box-shadow:0 2px 5px #0005}.cameraIcon{background:#53616e}.galleryIcon{background:#d66a72}.messageIcon{background:#35ad67}.phoneIcon{background:#2e9c65}.contactsIcon{background:#4389c9}.notesIcon{background:#d6a943}.settingsIcon{background:#707985}.phoneDock{margin-top:auto;background:#ffffff25;border-radius:14px;text-align:center;padding:10px;font-size:18px}.phoneView{background:#f1f2f4;color:#17191d;border-radius:16px;flex:1;padding:14px;overflow:auto;font:14px Arial,sans-serif}.phoneView.hidden{display:none}.phoneView h3{margin:0 0 12px;font-size:18px}.phoneView p{line-height:1.45}.phoneView input,.phoneView textarea{width:100%;padding:9px;border:1px solid #bbb;border-radius:7px;font:14px Arial}.phoneView button{margin-top:9px}.phoneClose{margin-top:10px;width:100%;background:#333!important}.phonePhoto{width:100%;border-radius:8px;display:block}.hidden{display:none!important}@media(max-width:600px){.card{padding:18px 14px}.card h1{font-size:30px}.phone{right:3%;width:min(310px,94vw);height:84vh}#subtitle{bottom:13%;font-size:17px}}
+.settingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ddd;font-size:15px;font-weight:bold}
+.settingRow select{max-width:235px;padding:8px;border:1px solid #aaa;border-radius:5px;background:white;font:14px Arial}
+.settingRow input[type=range]{width:125px;accent-color:#18864b}
+.settingRow input[type=checkbox]{width:20px;height:20px;accent-color:#18864b}
+.settingRow output{min-width:38px;text-align:right;font-weight:normal}
+@media(max-width:650px){.settingRow{font-size:13px}}
+
+/* Pantalla legible de caja registradora */
+.registerScreen{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.58);padding:14px}
+.registerScreen.hidden{display:none}
+.registerTop{margin:0 -14px 20px;padding:12px 14px;background:#202a32;color:#fff;display:flex;justify-content:space-between;font:bold 12px Arial}
+.registerTop b{color:#75e09b}
+
+/* Navegación accesible del teléfono con teclado y mando */
+.phone button:focus, .phone .phoneFocused {
+  outline: 3px solid #ffe36a !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(0,0,0,.65), 0 0 18px rgba(255,227,106,.55);
+  transform: scale(1.035);
+}
+.phone .phoneHelp { color:#d9e2ed; font-size:12px; line-height:1.45; margin:10px 0 14px; }
+.phone .phoneAction { width:100%; min-height:48px; font-weight:800; letter-spacing:.06em; }
+.phone button:disabled { opacity:.7; }
+
+/* ---- Tutorial, flecha guía, alerta y miedo ---- */
+#objectiveHint{display:none;margin-top:7px;padding-top:7px;border-top:1px solid #ffffff40;font:600 13px/1.9 Arial;color:#fff}
+#objectiveHint i{font-style:normal;font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9fdcff;margin-right:6px}
+#objective #objectiveHint b{display:inline;color:#ffe45c;font-size:13px;letter-spacing:0;margin:0}
+#alertBanner{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:40;display:none;background:#b51f28;color:#fff;font:700 16px Arial,sans-serif;text-align:center;padding:12px 22px;border:3px solid #fff;border-radius:10px;max-width:90vw;animation:alertBlink 1s infinite}
+@keyframes alertBlink{50%{background:#7a0f16}}
+#fearVignette{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 2s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(20,0,0,.9) 100%)}
+.ctl{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px}
+.ctl h3{margin:0 0 8px;font:700 15px Arial,sans-serif;letter-spacing:1px;color:#ffe45c}
+.ctl .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.09);font:14px Arial,sans-serif}
+.ctl .row.sub{border-bottom:0;margin-top:4px;color:#bcd9ff}
+.ctl .row em{font-style:normal;opacity:.92;text-align:right}
+kbd{display:inline-block;min-width:26px;padding:3px 7px;margin-right:4px;border-radius:6px;background:#f4f4f1;color:#111;border-bottom:3px solid #9a9a96;font:700 13px Arial,sans-serif;text-align:center}
+kbd.pad{background:#2b3a67;color:#fff;border-bottom-color:#141c36;border-radius:14px}
+kbd.pad.a{background:#2fa84f;border-bottom-color:#1a6d31}kbd.pad.b{background:#d42a2a;border-bottom-color:#8a1717}kbd.pad.x{background:#2f6fd6;border-bottom-color:#1c4590}
+.menuBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* ---- Marcador sobre el objetivo ---- */
+#worldMarker{position:fixed;left:0;top:0;z-index:14;display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;transform:translate(-50%,-100%)}
+#worldMarker svg{filter:drop-shadow(0 3px 4px #000a);animation:bob 1s ease-in-out infinite}
+#worldMarkerTxt,#edgeArrowTxt{padding:3px 10px;background:rgba(10,14,20,.82);border:2px solid #ffe45c;border-radius:999px;color:#ffe45c;font:800 15px Arial;white-space:nowrap;text-shadow:0 1px 2px #000}
+#edgeArrow{position:fixed;left:0;top:0;z-index:14;display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;transform:translate(-50%,-50%)}
+#edgeArrow svg{filter:drop-shadow(0 3px 4px #000a);animation:edgePulse .9s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+@keyframes edgePulse{50%{opacity:.6}}
+/* ---- Decisión abrir / no abrir ---- */
+#decision{position:fixed;left:50%;bottom:20%;transform:translateX(-50%);z-index:35;width:min(560px,94vw);padding:16px 18px;background:rgba(18,4,4,.9);border:2px solid #d4453a;border-radius:10px;color:#fff;text-align:center;font-family:Arial,sans-serif;box-shadow:0 0 40px #d4453a66}
+#decision .decTitle{font:700 17px Arial;color:#ff8d80;letter-spacing:.5px}
+#decision .decSub{margin:8px 0 14px;font-size:14px;line-height:1.4;color:#f0dcd8}
+#decision .decBtns{display:flex;gap:12px}
+#decision button{flex:1;padding:14px 8px;font:800 15px Arial;border:0;border-radius:7px;color:#fff;cursor:pointer}
+#decision #decOpen{background:#9c2b25}#decision #decKeep{background:#1d6b45}
+#decision kbd{background:#fff;color:#111;border-radius:4px;padding:2px 7px;margin-right:6px;font:800 14px Arial}
+#decision .decPad{margin-top:9px;font-size:11px;color:#bba}
+
+.npcTag{position:fixed;left:0;top:0;z-index:13;display:none;transform:translate(-50%,-100%);pointer-events:none;padding:3px 8px;background:rgba(0,0,0,.72);border-radius:10px;color:#fff;font:700 12px Arial;white-space:nowrap;text-shadow:0 1px 2px #000}
+.npcTag i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+
+/* Notificación real del celular (mensaje entrante) */
+.phoneNotif{position:fixed;top:14px;right:14px;width:min(340px,92vw);display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(245,247,250,.97);color:#15171b;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:70;transform:translateY(-140%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .35s;pointer-events:none;font-family:Arial,Helvetica,sans-serif}
+.phoneNotif.show{transform:translateY(0);opacity:1}
+.phoneNotif .pnIcon{flex:0 0 38px;height:38px;border-radius:10px;background:#34c759;display:flex;align-items:center;justify-content:center;font-size:22px}
+.phoneNotif .pnBody{min-width:0;flex:1}
+.phoneNotif .pnTop{display:flex;justify-content:space-between;font-size:12px;color:#5b6572}
+.phoneNotif .pnName{font-weight:800;font-size:15px;margin-top:2px}
+.phoneNotif .pnText{font-size:14px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.phoneNotif .pnHint{font-size:11px;color:#1f7a3a;margin-top:6px;font-weight:700}
+
+/* ---- Estado: círculo con icono + barra (abajo a la izquierda) ---- */
+#vitals{position:fixed;left:16px;top:14px;z-index:13;display:none;flex-direction:column;gap:5px;pointer-events:none}
+#vitals .vRow{display:flex;align-items:center;gap:7px;--c:#f4a6c0}
+#vitals #v_hp{--c:#f4a6c0}#vitals #v_st{--c:#7be09a}#vitals #v_san{--c:#a58bff}
+#vitals .vIco{flex:0 0 26px;height:26px;border-radius:50%;background:#1b1d26;border:2px solid #0b0f13;box-shadow:0 0 0 2px #ffffff30,0 4px 10px #0009;display:grid;place-items:center}
+#vitals svg{width:15px;height:15px;fill:var(--c);stroke:none}
+#vitals .vBar{width:100px;height:11px;background:#1b1d26;border:2px solid #0b0f13;box-shadow:0 0 0 2px #ffffff30,0 4px 10px #0009;overflow:hidden}
+#vitals .vFill{height:100%;width:100%;background:var(--c);transition:width .2s}
+#vitals #v_st.tired{--c:#ffb347}
+#vitals .low .vBar,#vitals .low .vIco{animation:vLow .7s infinite}
+#vitals .flash{animation:vFlash .5s}
+@keyframes vLow{50%{border-color:#ff3b30}}
+@keyframes vFlash{30%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+#objective{left:auto!important;right:16px!important;top:14px!important;bottom:auto!important}
+#sanityVig{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse at center,rgba(60,0,90,0) 25%,rgba(40,0,70,.85) 100%);animation:sanWob 3s ease-in-out infinite}
+@keyframes sanWob{50%{transform:scale(1.04)}}
+@media(max-width:650px){#vitals{left:8px;top:8px;gap:4px}#vitals .vIco{flex-basis:22px;height:22px}#vitals svg{width:13px;height:13px}#vitals .vBar{width:80px;height:9px}#objective{right:8px!important;top:8px!important;max-width:60vw}}
+.touch #vitals{left:max(8px,env(safe-area-inset-left));bottom:auto;top:max(60px,env(safe-area-inset-top));gap:6px}
+.touch #vitals .vIco{flex-basis:32px;height:32px}.touch #vitals svg{width:19px;height:19px}.touch #vitals .vBar{width:100px;height:14px}
+.touch #objective{left:50%!important;right:auto!important;top:max(8px,env(safe-area-inset-top))!important}
+#darkVeil{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(3,5,10,.62) 0%,rgba(2,3,6,.9) 100%)}
+#objective{z-index:12}
+.regCust{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 12px}
+.regCust span{font:bold 21px Arial;color:#176c3d;text-transform:uppercase}
+.regCust em{font:bold 12px Arial;font-style:normal;color:#fff;background:#2f6fd6;padding:5px 9px;border-radius:12px;white-space:nowrap}
+#scanHud{position:fixed;left:16px;top:150px;z-index:13;width:min(250px,44vw);background:#101a24ee;color:#fff;border:3px solid #0b0f13;border-radius:10px;box-shadow:0 0 0 2px #ffffff30,0 6px 16px #0009;font-family:Arial,Helvetica,sans-serif;pointer-events:none;overflow:hidden}
+#scanHud.hidden{display:none}
+#scanHud .scanTop{display:flex;justify-content:space-between;background:#1f8f4e;padding:7px 11px;font:bold 12px Arial;letter-spacing:.5px;text-transform:uppercase}
+#scanHud ul{list-style:none;margin:0;padding:6px 11px}
+#scanHud li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:13px;color:#aeb8c4}
+#scanHud li.ok{color:#9bf0b8}
+#scanHud li.ok::before{content:"✓ ";font-weight:bold}
+#scanHud li:not(.ok)::before{content:"○ "}
+#scanHud li span{flex:1}
+#scanHud .scanTotal{display:flex;justify-content:space-between;padding:8px 11px;background:#0a1118;font:bold 14px Arial;color:#ffe45c}
+
+/* v46 · Cobro: zoom a la pantalla + un solo botón COBRAR */
+.registerScreen{background:transparent!important;align-items:flex-end!important;justify-content:center;padding:0 0 4vh!important;pointer-events:none}
+.cobroBar{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:Arial,Helvetica,sans-serif;animation:cobroIn .35s ease-out}
+@keyframes cobroIn{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.cobroWho{display:flex;gap:10px;align-items:baseline;padding:5px 16px;background:#101a24ee;border:3px solid #0b0f13;border-radius:20px;color:#fff;font-size:14px;letter-spacing:.5px;text-transform:uppercase}
+.cobroWho span{color:#75e09b;font-weight:bold}
+.cobroBtn{min-width:min(360px,88vw);padding:16px 36px;border:5px solid #0b0f13;border-radius:16px;background:linear-gradient(#2fd37a,#16984f);color:#fff;font:900 34px Arial,Helvetica,sans-serif;letter-spacing:2px;cursor:pointer;box-shadow:0 0 0 4px #ffe45c,0 10px 24px #000a;text-shadow:0 2px 0 #0b5a2d;animation:cobroPulse 1.1s ease-in-out infinite}
+.cobroBtn b{margin-left:12px;color:#fff6b0}
+.cobroBtn:hover{filter:brightness(1.1)}
+.cobroBtn:active{transform:translateY(2px) scale(.98)}
+.cobroBtn.done,.cobroBtn:disabled{animation:none;background:#14693a;box-shadow:0 0 0 4px #9bf0b8,0 10px 24px #000a;cursor:default}
+@keyframes cobroPulse{50%{box-shadow:0 0 0 8px #ffe45c88,0 10px 24px #000a}}
+.cobroBar .regKeys{color:#fff;background:#0009;padding:4px 12px;border-radius:12px;font-size:12px;margin:0}
+.cobroBar kbd{background:#fff;color:#111;border-radius:4px;padding:1px 6px;font:800 12px Arial}
+@media(max-width:650px){.cobroBtn{font-size:26px;padding:12px 22px}}
+
+/* v54 · linterna de Fede: círculo de luz dentro de la bodega a oscuras */
+#darkVeil.flash{background:radial-gradient(ellipse 46% 56% at 50% 52%,rgba(3,5,10,0) 0%,rgba(3,5,10,.12) 38%,rgba(2,3,6,.95) 100%)}
+#flashGlow{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 34% 44% at 50% 52%,rgba(255,236,170,.22) 0%,rgba(255,236,170,.08) 50%,rgba(255,236,170,0) 100%)}

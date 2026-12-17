@@ -1,0 +1,573 @@
+============================================================================================
+ REFUGIO YA · CAP. 1 «EL TRÉBOL»  —  GUION DE VOCES PARA ELEVENLABS  (v134)
+============================================================================================
+
+CÓMO USARLO
+  1) Cada personaje tiene su sección con su voz sugerida y TODAS sus líneas.
+  2) Cada línea empieza con el NOMBRE DEL ARCHIVO que espera el juego. Generá el audio y guardalo
+     con ese nombre exacto (mp3), p. ej.  beto_07.mp3.
+  3) Pegá el texto TAL CUAL está (con sus "…", "¡!", "¿?" y mayúsculas: marcan la actuación).
+     Idioma: español (Latinoamérica / rioplatense). Se usa voseo: "mirá", "abrime", "agarrá".
+  4) Cuando las tengas, pasámelas (zip con los mp3) junto con este mismo .txt y las conecto al juego.
+
+ESTADO DE CADA LÍNEA
+  [YA]       ya existe grabada (fede_NN.mp3 que ya está en el zip) -> no hace falta tocarla
+  [REGRABAR] el texto cambió -> hay que volver a generarla
+  [NUEVA]    no existe todavía
+
+NOTA: fede_44.mp3 ("¡Fede…! ¡Beto!") existe en el zip pero ninguna escena lo usa; se puede ignorar.
+
+LÍNEAS CORREGIDAS EN ESTA VERSIÓN (ya están así abajo)
+  - "¡Ese NO es una persona!" -> "¡Eso NO es una persona!"
+  - "…nos sigue" -> "…nos siga"          - "El Trébol ha sido declarada…" -> "declarado"
+  - "¡Han llegado! ¡Es mejor que se escondan!" -> "¡Llegaron! ¡Mejor escóndanse!"
+  - Gente de la calle en voseo: "Solo corré / Salí de acá / CORRÉ"
+  - Beto: "…o Rosa ya no estaba cuando eso llegó."
+  - Fede: "¡Otra manada! ¡No te frenes, Fede, no te frenes!" -> "¡Otra manada! ¡No pares, no pares!"  (fede_24: REGRABAR)
+
+
+############################################################################################
+#  PARTE 1 · HISTORIA PRINCIPAL
+############################################################################################
+
+--------------------------------------------------------------------------------------------
+ FEDE   (53 líneas)
+ Voz sugerida: Hombre ~35 años, cálido, rioplatense. Pasa de tranquilo a desesperado.
+--------------------------------------------------------------------------------------------
+  · 1 · Llegada al súper
+    fede_01        [YA] Sí, todo bien. Había bastante tráfico.
+    fede_02        [YA] Dale. Antes aviso en casa que ya llegué.
+    fede_03        [YA] Un segundo… voy a avisarle a casa que ya llegué.
+  · 2 · Caja 3
+    fede_04        [YA] Sí, señora, ahora se la facturo.
+    fede_05        [YA] Listo, señora. Acá tiene su factura. ¡Que tenga buen día!
+  · 3 · Cierre del súper
+    fede_07        [YA] ¿Qué… qué es eso? No alcanzo a ver bien…
+  · 5 · En la bodega · la voz en la puerta
+    fede_40        [YA] La dejamos tirada ahí… ¿y si de verdad es ella?
+  · 6 · Decisión: NO abrir
+    fede_39        [YA] No. No voy a abrir.
+    fede_45        [NUEVA] ¿Y si era ella…?
+  · 6 · Decisión: abrir
+    fede_41        [YA] Tengo que abrirle… no puedo dejarla afuera.
+    fede_42        [YA] Yo abrí… fue mi culpa.
+  · 7 · Pelea con la criatura
+    fede_37        [YA] ¡Cedieron las cajas! ¡La puerta del callejón está libre!
+    fede_06        [YA] Perdón, Pérez… me llevo tu pistola.
+    fede_38        [YA] …no respires. No te muevas.
+  · 8 · Salida por el callejón
+    fede_46        [NUEVA] Se los llevaron… y a Pérez… no pudo contra eso.
+    fede_33        [YA] Los dejamos… a todos adentro. Y a Rosa afuera…
+    fede_34        [YA] Tenemos que salir. Mi esposa escribió… Benja está enfermo.
+  · 9 · La calle
+    fede_35        [YA] ¡¿Qué pasó acá?! ¡¿Alguien sabe qué está pasando?!
+    fede_08        [YA] ¿Qué está pasando? ¿Sabés algo?
+    fede_09        [YA] ¿Estás bien? ¿Qué te pasó?
+    fede_47        [NUEVA] ¿Quiénes llegaron? ¿De qué hablás?
+    fede_36        [YA] No… no arranca. ¡Está muerto!
+  · 10 · Farmacia
+    fede_30        [YA] Está todo revuelto… alguien pasó antes que nosotros.
+    fede_31        [YA] Lo tengo. Acetaminofén infantil. Esto le va a bajar la fiebre a Benja.
+    fede_32        [YA] Sí. Vamos.
+  · 11 · El bus
+    fede_10        [YA] ¡CUIDADO! ¡Un bus!
+    fede_11        [YA] Ugh… ¿qué…? ¡Beto!
+    fede_12        [YA] ¡Aguantá! ¡Yo te saco!
+    fede_13        [YA] ¡Vamos… vamos…!
+    fede_14        [YA] ¡NO SE MUEVE!
+    fede_15        [YA] No… ¡no te voy a dejar acá!
+    fede_16        [YA] ¡Dios mío…! ¡Todo se está quemando!
+    fede_17        [YA] La farmacia… quedó destruida…
+    fede_18        [YA] ¡Están matando a todos…! ¡Corran!
+    fede_48        [NUEVA] ¡No… no…!
+    fede_19        [YA] ¡NOOO! ¡BETOOO!
+    fede_20        [YA] …Beto…
+    fede_21        [YA] Esa sombra… tiene la forma de Beto.
+  · 12 · Persecución de las sombras
+    fede_22        [YA] ¡Ese NO es Beto! ¡Es una sombra!
+    fede_23        [YA] ¡Más sombras! ¡No mires atrás!
+    fede_24        [REGRABAR] ¡Otra manada! ¡No pares, no pares!
+    fede_25        [YA] ¡Vienen! ¡CORRÉ!
+    fede_49        [NUEVA] ¡Lo sabía! ¡Eso NO es una persona!
+    fede_50        [NUEVA] ¡Era una sombra! ¡No pares!
+  · 13 · Final en el carro
+    fede_26        [YA] ¡Arranquen, arranquen! ¿Benja, estás bien?
+    fede_27        [YA] Ya pasó, hijo. Ya pasó. Estamos juntos.
+    fede_28        [YA] Vamos a llegar. Te lo prometo.
+    fede_29        [YA] …Sí. Pero nos tenemos a nosotros.
+  · Gameplay
+    fede_43        [YA] ¡Se deshace como humo!
+  · 9 · La calle (cuerpos)
+    fede_51        [NUEVA] No respira…
+    fede_52        [NUEVA] Está muerto… no hay nada que hacer.
+    fede_53        [NUEVA] Ya no… ya no se puede hacer nada.
+    fede_54        [NUEVA] Dios… ¿qué les pasó a todos?
+
+--------------------------------------------------------------------------------------------
+ DON BETO   (42 líneas)
+ Voz sugerida: Hombre ~60, grave, firme, autoridad cansada. Rioplatense.
+--------------------------------------------------------------------------------------------
+  · 3 · La alerta
+    beto_01        [NUEVA] ¡¿Todos recibieron eso?! ¡Aléjense de las ventanas!
+    beto_02        [NUEVA] ¡NO SALGAN! ¡Personal, a la bodega! ¡Yo cierro la entrada!
+  · 3 · Cierre del súper
+    beto_03        [NUEVA] ¡Cerrado! ¡Nadie sale y nadie entra!
+    beto_04        [NUEVA] ¡FEDE! ¡Adentro! ¡Afuera no es seguro!
+  · 4 · Camino a la bodega
+    beto_05        [NUEVA] ¡No podemos esperar! ¡A la bodega, YA!
+    beto_06        [NUEVA] ¡FEDE! ¡LA PUERTA!
+  · 5 · En la bodega · la voz en la puerta
+    beto_07        [NUEVA] Fede… eso que vimos afuera no era gente.
+    beto_08        [NUEVA] Lo sé. No había tiempo. No se abre nada: nos quedamos acá hasta que nos digan qué hacer.
+    beto_09        [NUEVA] Puede ser ella… o puede no serlo. La alerta dice que no abramos ni confiemos en voces.
+  · 6 · Decisión: NO abrir
+    beto_10        [NUEVA] Puede que sí… o puede que no. No lo sabemos, Lucho. No lo sabemos.
+    beto_11        [NUEVA] Ya no golpea. Aguantemos juntos.
+  · 6 · Decisión: abrir
+    beto_12        [NUEVA] ¡NO, FEDE!
+    beto_13        [NUEVA] ¡CIERRO! ¡CIERREN LA PUERTA!
+    beto_14        [NUEVA] Lucho… Lucho ya no está.
+    beto_15        [NUEVA] Eso usó la voz de Rosa… o Rosa ya no estaba cuando eso llegó. No lo vamos a saber.
+  · 7 · La noche en la bodega
+    beto_16        [NUEVA] ¡Esos golpes vienen de la puerta del súper, no del callejón!
+    beto_17        [NUEVA] Hay linternas en el armario de emergencia. Que cada uno agarre una.
+  · 7 · Pelea con la criatura
+    beto_18        [NUEVA] ¡Se abrió la puerta! ¡Apaguen las linternas y escóndanse!
+  · 8 · Salida por el callejón
+    beto_19        [NUEVA] ¡Ahora! ¡La pistola y la puerta del callejón! ¡Corran!
+    beto_20        [NUEVA] Dios mío…
+    beto_21        [NUEVA] No había forma, Fede. Seguí. Por el callejón, sin separarte.
+    beto_22        [NUEVA] Apilamos cajas contra la puerta del callejón. Por ahí no entra nada.
+  · 9 · La calle
+    beto_23        [NUEVA] Necesitamos una farmacia o un botiquín. Benja está enfermo. Vamos pegados a las paredes.
+    beto_24        [NUEVA] Probá el otro. ¡Rápido!
+    beto_25        [NUEVA] ¡Fede, salí de ahí! ¡Te alcanza!
+  · 10 · Farmacia
+    beto_26        [NUEVA] ¡Fede, mirá! ¡Una farmacia! Entremos… pero juntos.
+    beto_27        [NUEVA] Cuidado con los vidrios. Buscá algo para la fiebre de Benja. Yo te cubro la entrada.
+    beto_28        [NUEVA] Bien. Ahora salgamos. Pegado a mí, Fede.
+    beto_29        [NUEVA] Lo conseguimos. Ahora volvamos con Benja antes de que esto empeore.
+  · 11 · El bus
+    beto_30        [NUEVA] ¿Escuchás eso…? Viene algo, y muy rápido.
+    beto_31        [NUEVA] ¡NO FRENA! ¡AGACHATE!
+    beto_32        [NUEVA] ¡Fede…! ¡FEDE! ¿Estás… bien…?
+    beto_33        [NUEVA] ¡Mi pierna! ¡Está atrapada! ¡No puedo moverla!
+    beto_34        [NUEVA] Es inútil, Fede… pesa una tonelada.
+    beto_35        [NUEVA] Escuchame… andate. Salvate vos.
+    beto_36        [NUEVA] ¡Llevale la medicina a Benja! ¡ANDATE, FEDE!
+    beto_37        [NUEVA] Fede… hay algo en el humo… ¡SOMBRAS!
+    beto_38        [NUEVA] ¡CORRÉ, FEDE! ¡NO ME ESPERES!
+    beto_39        [NUEVA] ¡AAAH! ¡FEDE…! ¡ALGO ME…!
+  · charla ambiente (al hablarles)
+    beto_40        [NUEVA] Buen día, Fede. Hoy hay mucha gente, ojo con las cajas.
+    beto_41        [NUEVA] Tengo el control de cierre de emergencia en el bolsillo. No lo saco salvo que sea necesario.
+    beto_42        [NUEVA] Cualquier cosa me avisás, ¿sí?
+
+--------------------------------------------------------------------------------------------
+ LUCHO   (14 líneas)
+ Voz sugerida: Hombre ~30, jovial y simpático; después se quiebra.
+--------------------------------------------------------------------------------------------
+  · 1 · Llegada al súper
+    lucho_01       [NUEVA] ¡Fede! ¡Acá, che! ¡Vení!
+    lucho_02       [NUEVA] ¡Eh, Fede! ¿Todo bien? Pensé que hoy no venías.
+    lucho_03       [NUEVA] Bueno, dejá tus cosas y andá a la caja. Está entrando bastante gente.
+  · 4 · Camino a la bodega
+    lucho_04       [NUEVA] ¡Fede! ¡A la bodega, ahí está todo el personal! ¡Rápido, vamos todos!
+    lucho_05       [NUEVA] ¡Vamos, Fede! ¡Que se levante y nos siga!
+  · 5 · En la bodega · la voz en la puerta
+    lucho_06       [NUEVA] Don Beto… Rosa se quedó afuera. Se cayó y no la esperamos.
+    lucho_07       [NUEVA] ¡Es ella! ¡Se quedó afuera, Fede! ¡Hay que abrirle!
+  · 6 · Decisión: NO abrir
+    lucho_08       [NUEVA] Fede… ¡está pidiendo ayuda!
+  · 6 · Decisión: abrir
+    lucho_09       [NUEVA] ¡Ayudame a sacar las cajas!
+    lucho_10       [NUEVA] ¿Señora…? ¿Rosa…?
+    lucho_11       [NUEVA] ¡¡FEDE!! ¡¡AYUDAAA!!
+  · charla ambiente (al hablarles)
+    lucho_12       [NUEVA] Fede, ¿me cubrís diez minutos?
+    lucho_13       [NUEVA] Hoy está tranquilo el día, ¿no?
+    lucho_14       [NUEVA] Che, ¿viste el cielo? Qué raro…
+
+--------------------------------------------------------------------------------------------
+ DOÑA ROSA   (12 líneas)
+ Voz sugerida: Mujer ~75, dulce, frágil, algo quejosa.
+--------------------------------------------------------------------------------------------
+  · 2 · Caja 3
+    rosa_01        [NUEVA] Disculpame, querido… ¿me cobrás esta yerba?
+    rosa_02        [NUEVA] Ay, cada vez está todo más caro…
+    rosa_03        [NUEVA] Gracias, querido. Hasta mañana.
+  · 3 · La alerta
+    rosa_04        [NUEVA] ¿Qué pasa, querido? ¿Por qué se van todos corriendo?
+  · 3 · Cierre del súper
+    rosa_05        [NUEVA] ¿Y ahora por qué cierran? Yo solo quería mi yerba…
+  · 4 · Camino a la bodega
+    rosa_06        [NUEVA] ¿A la bodega? ¿Pero por qué…? Bueno, querido, voy con ustedes.
+    rosa_07        [NUEVA] ¡Ay! ¡Mi pie! ¡Fede… esperame!
+    rosa_08        [NUEVA] ¡Andá, querido, andá! ¡Ya los alcanzo!
+    rosa_09        [NUEVA] ¡Fede…! ¡No me dejen acá…!
+  · charla ambiente (al hablarles)
+    rosa_10        [NUEVA] Querido, ¿esta yerba no estaba en oferta?
+    rosa_11        [NUEVA] Mirá que yo vengo todos los días, ¿eh?
+    rosa_12        [NUEVA] Ay, qué barbaridad cómo suben los precios.
+
+--------------------------------------------------------------------------------------------
+ VOZ EN LA PUERTA   (5 líneas)
+ Voz sugerida: USAR LA MISMA VOZ DE ROSA pero más hueca/apagada (se puede procesar después). Debe dejar la duda de si es ella.
+--------------------------------------------------------------------------------------------
+  · 5 · En la bodega · la voz en la puerta
+    voz_puerta_01  [NUEVA] ¡Fede… querido! Soy yo, Rosa. Me caí… ¡abrime la puerta de la bodega, por favor!
+    voz_puerta_02  [NUEVA] ¡Fede, por favor! ¡Tengo frío!
+    voz_puerta_03  [NUEVA] Abrime, querido… soy Rosa… me torcí el pie.
+    voz_puerta_04  [NUEVA] ¡Ábranme! ¡Algo me persigue!
+  · 6 · Decisión: NO abrir
+    voz_puerta_05  [NUEVA] …Fede…
+
+--------------------------------------------------------------------------------------------
+ MARTA   (5 líneas)
+ Voz sugerida: Mujer ~40, enérgica, practica.
+--------------------------------------------------------------------------------------------
+  · 3 · La alerta
+    marta_01       [NUEVA] ¡Adentro, adentro! ¡Acá estamos seguros!
+    marta_02       [NUEVA] ¡Vamos, vamos! ¡A la bodega, rápido!
+  · charla ambiente (al hablarles)
+    marta_03       [NUEVA] Buen día, Fede.
+    marta_04       [NUEVA] Si necesitás bolsas, hay en el cajón.
+    marta_05       [NUEVA] Hoy me duele la espalda de tanto escanear.
+
+--------------------------------------------------------------------------------------------
+ GUARDIA PÉREZ   (10 líneas)
+ Voz sugerida: Hombre ~45, serio, voz de mando; después herido y casi sin aire.
+--------------------------------------------------------------------------------------------
+  · 4 · Camino a la bodega
+    perez_01       [NUEVA] ¡Nico, ayudame! Tapemos la puerta del súper con lo que haya.
+  · 7 · Pelea con la criatura
+    perez_02       [NUEVA] ¡Atrás! ¡Alto o disparo!
+    perez_03       [NUEVA] ¡Le pegué! ¡Le pegué y no se cae!
+    perez_04       [NUEVA] ¡AAAH! ¡Corran… corran!
+    perez_05       [NUEVA] …cof… La pistola… tomen mi pistola… y salgan…
+    perez_06       [NUEVA] …díganle a mi familia…
+  · 8 · Salida por el callejón
+    perez_07       [NUEVA] La salida principal quedó tapada. Esperemos acá hasta que pase.
+  · charla ambiente (al hablarles)
+    perez_08       [NUEVA] Cualquier cosa me avisa, joven.
+    perez_09       [NUEVA] Todo tranquilo por acá.
+    perez_10       [NUEVA] Qué cielo más raro, ¿no?
+
+--------------------------------------------------------------------------------------------
+ NICO   (4 líneas)
+ Voz sugerida: Hombre ~22, reponedor, voz joven.
+--------------------------------------------------------------------------------------------
+  · 7 · La noche en la bodega
+    nico_01        [NUEVA] Se fue la luz… y el celular no agarra nada.
+  · charla ambiente (al hablarles)
+    nico_02        [NUEVA] Permiso, che, que paso con las cajas.
+    nico_03        [NUEVA] Tengo que reponer las góndolas.
+    nico_04        [NUEVA] No te choques con las cajas, Fede.
+
+--------------------------------------------------------------------------------------------
+ DOÑA CARMEN   (4 líneas)
+ Voz sugerida: Mujer ~70, fiambrería, voz cansada.
+--------------------------------------------------------------------------------------------
+  · 7 · La noche en la bodega
+    carmen_01      [NUEVA] Hace horas que no se oye nada afuera…
+  · charla ambiente (al hablarles)
+    carmen_02      [NUEVA] ¿Le corto fiambre fresco?
+    carmen_03      [NUEVA] Hoy hay jamón cocido de oferta.
+    carmen_04      [NUEVA] Un cuarto de queso, ¿sí?
+
+--------------------------------------------------------------------------------------------
+ ESPOSA DE FEDE   (4 líneas)
+ Voz sugerida: Mujer ~33, angustiada, firme con el miedo.
+--------------------------------------------------------------------------------------------
+  · 12 · El carro
+    esposa_01      [NUEVA] ¡FEDE! ¡Acá! ¡Subí!
+  · 13 · Final en el carro
+    esposa_02      [NUEVA] ¡Cerrá la puerta! ¡Cerrala, Fede!
+    esposa_03      [NUEVA] Fede… prendé la radio. A ver si dicen algo.
+    esposa_04      [NUEVA] ¿El puente? Eso queda a horas de acá…
+
+--------------------------------------------------------------------------------------------
+ BENJA   (3 líneas)
+ Voz sugerida: Niño ~7 años, asustado, con fiebre.
+--------------------------------------------------------------------------------------------
+  · 12 · El carro
+    benja_01       [NUEVA] ¡PAPÁ! ¡CORRÉ!
+  · 13 · Final en el carro
+    benja_02       [NUEVA] Papá… tengo miedo.
+    benja_03       [NUEVA] ¿Papá…? Se cortó.
+
+--------------------------------------------------------------------------------------------
+ RADIO   (4 líneas)
+ Voz sugerida: Locutor/a neutro de emergencia. Ponerle filtro de radio y estática después.
+--------------------------------------------------------------------------------------------
+  · 13 · Final en el carro
+    radio_01       [NUEVA] …a todos los que puedan escucharnos… transmisión de emergencia…
+    radio_02       [NUEVA] …las sombras no soportan la luz intensa. Manténganse en lugares iluminados. No salgan de noche…
+    radio_03       [NUEVA] …El Trébol ha sido declarado zona perdida. Repetimos: zona perdida. Evacúen hacia el puente del norte…
+    radio_04       [NUEVA] …si alguien nos escucha… no se detengan. No abran… no abr—
+
+--------------------------------------------------------------------------------------------
+ SISTEMA DE EMERGENCIA   (1 líneas)
+ Voz sugerida: Voz femenina robótica/neutra, tipo alerta nacional.
+--------------------------------------------------------------------------------------------
+  · 3 · La alerta
+    sistema_01     [NUEVA] REFUGIO YA. NO SALGA DE SU UBICACIÓN.
+
+--------------------------------------------------------------------------------------------
+ DESCONOCIDO   (4 líneas)
+ Voz sugerida: Hombre ~40, susurro urgente, asustado.
+--------------------------------------------------------------------------------------------
+  · 9 · La calle
+    desconocido_01 [NUEVA] ¡EH! ¡Ustedes! ¡Esperen!
+    desconocido_02 [NUEVA] ¡Quietos! ¡No griten!
+    desconocido_03 [NUEVA] ¡Llegaron! ¡Mejor escóndanse!
+    desconocido_04 [NUEVA] ¡Escóndanse! ¡No hagan ruido!
+
+--------------------------------------------------------------------------------------------
+ «BETO?» (la sombra imitando a Beto)   (1 líneas)
+ Voz sugerida: Voz de Don Beto pero un poco plana/fría, que no suene del todo humana.
+--------------------------------------------------------------------------------------------
+  · 12 · Persecución de las sombras
+    beto_falso_01  [NUEVA] ¡FEDE! ¡Acá! ¡Estoy bien! ¡Ayudame!
+
+--------------------------------------------------------------------------------------------
+ VECINA (miente)   (2 líneas)
+ Voz sugerida: Mujer ~35, desesperada, suplicante.
+--------------------------------------------------------------------------------------------
+  · 12 · Persecución de las sombras
+    vecina_01      [NUEVA] ¡Por favor! ¡Mi nene quedó atrapado! ¡Ayúdenme!
+    vecina_02      [NUEVA] ¡No me dejen acá! ¡Vengan!
+
+--------------------------------------------------------------------------------------------
+ VECINO (miente)   (2 líneas)
+ Voz sugerida: Hombre ~50, convincente, urgente.
+--------------------------------------------------------------------------------------------
+  · 12 · Persecución de las sombras
+    vecino_01      [NUEVA] ¡NO vayan al carro! ¡Es una trampa! ¡Por acá hay un refugio!
+    vecino_02      [NUEVA] ¡Escúchenme! ¡Ese carro explota! ¡Vengan!
+
+--------------------------------------------------------------------------------------------
+ JOAQUÍN (cliente)   (2 líneas)
+ Voz sugerida: Hombre ~30, amable, despreocupado.
+--------------------------------------------------------------------------------------------
+  · 2 · Caja 3
+    joaquin_01     [NUEVA] Buen día. Solo esto, gracias.
+    joaquin_02     [NUEVA] ¡Gracias, che! ¡Buen día!
+
+--------------------------------------------------------------------------------------------
+ DOÑA ELENA (cliente)   (2 líneas)
+ Voz sugerida: Mujer ~60, amable.
+--------------------------------------------------------------------------------------------
+  · 2 · Caja 3
+    elena_01       [NUEVA] Hola, querido. Esto es lo de hoy.
+    elena_02       [NUEVA] Muchas gracias, hasta luego.
+
+--------------------------------------------------------------------------------------------
+ DON RAMÓN (cliente)   (4 líneas)
+ Voz sugerida: Hombre ~65, un poco gruñón.
+--------------------------------------------------------------------------------------------
+  · 2 · Caja 3
+    ramon_01       [NUEVA] Buenas. Ya me estaba cansando de esperar, ¿eh?
+    ramon_02       [NUEVA] Gracias. Que andes bien.
+  · charla ambiente (al hablarles)
+    ramon_03       [NUEVA] ¿Falta mucho, señora?
+    ramon_04       [NUEVA] Se está haciendo tarde, che.
+
+--------------------------------------------------------------------------------------------
+ CLIENTES SIN NOMBRE   (6 líneas)
+ Voz sugerida: Voces variadas, normales.
+--------------------------------------------------------------------------------------------
+  · 3 · La alerta
+    cliente_01     [NUEVA] ¡Hay un choque afuera! ¡Miren la calle!
+  · charla ambiente
+    cliente_02     [NUEVA] Buen día.
+    cliente_03     [NUEVA] Qué fila, ¿no?
+    cliente_04     [NUEVA] Solo llevo esto.
+    cliente_05     [NUEVA] ¿Aceptan tarjeta?
+    cliente_06     [NUEVA] Qué calor hoy.
+
+--------------------------------------------------------------------------------------------
+ GRITOS DE FONDO   (2 líneas)
+ Voz sugerida: Gritos de gente (se pueden generar como efecto de sonido en ElevenLabs).
+--------------------------------------------------------------------------------------------
+  · Gritos de fondo
+    grito_01       [NUEVA] ¡¡AAAH!! ¡¡NOOO!!
+    grito_02       [NUEVA] ¡¡AAAH!! ¡¡AYUDA!!
+
+############################################################################################
+#  PARTE 2 · PERSONAJES SECUNDARIOS Y GENTE DE LA CALLE (solo suenan si les hablás)
+############################################################################################
+
+--------------------------------------------------------------------------------------------
+ JULIÁN   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    julian_01      [NUEVA] Estoy apurado, ¿falta mucho?
+    julian_02      [NUEVA] Solo llevo esto, lo prometo.
+
+--------------------------------------------------------------------------------------------
+ TOMÁS   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    tomas_01       [NUEVA] Qué fila, ¿no?
+    tomas_02       [NUEVA] Yo solo vine por una gaseosa.
+
+--------------------------------------------------------------------------------------------
+ BRENDA   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    brenda_01      [NUEVA] ¿Aceptan tarjeta? Por las dudas.
+    brenda_02      [NUEVA] Qué lindo día para hacer las compras.
+
+--------------------------------------------------------------------------------------------
+ CAMILA   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    camila_01      [NUEVA] Me olvidé la billetera… ¡ah, no, acá está!
+    camila_02      [NUEVA] ¿Tienen bolsas de tela?
+
+--------------------------------------------------------------------------------------------
+ DON HÉCTOR   (3 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    hector_01      [NUEVA] Estoy buscando yerba, ¿sabés dónde está?
+    hector_02      [NUEVA] Mi madre vive acá cerca, ¿sabés?
+    hector_03      [NUEVA] Los jóvenes de hoy, siempre apurados.
+
+--------------------------------------------------------------------------------------------
+ VALERIA   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    valeria_01     [NUEVA] Permiso, que paso con el carrito.
+    valeria_02     [NUEVA] ¿Viste el pan recién hecho?
+
+--------------------------------------------------------------------------------------------
+ TITO   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    tito_01        [NUEVA] A ver si encuentro algo en oferta…
+    tito_02        [NUEVA] ¿Cuánto cuesta esto? No tiene precio…
+
+--------------------------------------------------------------------------------------------
+ DOÑA ELBA   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    elba_01        [NUEVA] ¿Estas manzanas están frescas?
+    elba_02        [NUEVA] Antes todo era más barato, querido.
+
+--------------------------------------------------------------------------------------------
+ MARCOS   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    marcos_01      [NUEVA] Mirá esos nubarrones… qué raro.
+    marcos_02      [NUEVA] No me gusta cómo se ve el cielo.
+
+--------------------------------------------------------------------------------------------
+ SOFÍA   (2 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    sofia_01       [NUEVA] Permiso, querido.
+    sofia_02       [NUEVA] Estoy buscando el aceite en oferta.
+
+--------------------------------------------------------------------------------------------
+ TOMI   (3 líneas)
+--------------------------------------------------------------------------------------------
+  · charla ambiente (al hablarles)
+    tomi_01        [NUEVA] ¡Mamá, quiero eso!
+    tomi_02        [NUEVA] ¿Me comprás un chocolate?
+    tomi_03        [NUEVA] ¡Mirá, un auto rojo!
+
+--------------------------------------------------------------------------------------------
+ DON HERNÁN   (4 líneas)
+--------------------------------------------------------------------------------------------
+  · casas de la avenida
+    hernan_01      [NUEVA] No tengo nada de plata para dar, solo comida.
+    hernan_02      [NUEVA] Si vas a buscar algo, mirá bien el depósito. Yo escondí cosas.
+    hernan_03      [NUEVA] Se fueron todos… yo me quedo cuidando el negocio.
+    hernan_04      [NUEVA] De noche no abro. La luz de la góndola es lo único que me calma.
+
+--------------------------------------------------------------------------------------------
+ DOÑA ELVIRA   (4 líneas)
+--------------------------------------------------------------------------------------------
+  · casas de la avenida
+    elvira_01      [NUEVA] Mi marido salió a buscar agua… ya pasaron dos días.
+    elvira_02      [NUEVA] Revisá el dormitorio, hay una caja detrás de la cama.
+    elvira_03      [NUEVA] Cierren bien la puerta cuando se vayan, por favor.
+    elvira_04      [NUEVA] Anoche se oían cosas en la avenida. No me animo a mirar.
+
+--------------------------------------------------------------------------------------------
+ DON CHUCHO   (3 líneas)
+--------------------------------------------------------------------------------------------
+  · casas de la avenida
+    chucho_01      [NUEVA] ¡Shhh! Hablá bajo. Hace un rato pasaron por la vereda.
+    chucho_02      [NUEVA] Todo lo que sirve está en el depósito. Llevate lo que quieras.
+    chucho_03      [NUEVA] Si ves una sombra, no la mires fijo. Eso las atrae.
+
+--------------------------------------------------------------------------------------------
+ ABUELA NENA   (4 líneas)
+--------------------------------------------------------------------------------------------
+  · casas de la avenida
+    nena_01        [NUEVA] Ay, mijo, ¿vos sos el del supermercado?
+    nena_02        [NUEVA] Yo no me muevo de mi casa. Acá tengo mis cosas y mis velas.
+    nena_03        [NUEVA] Hay una cajita en el baño, detrás de la bañera, para quien la necesite.
+    nena_04        [NUEVA] La luz las espanta, acordate. Siempre una vela prendida.
+
+--------------------------------------------------------------------------------------------
+ DRA. MENA   (3 líneas)
+--------------------------------------------------------------------------------------------
+  · casas de la avenida
+    mena_01        [NUEVA] No tengo pacientes desde ayer… ni colegas.
+    mena_02        [NUEVA] En las salas de atrás quedaron botiquines. Servite.
+    mena_03        [NUEVA] Si te sentís mal, comé algo y descansá. La mente también se enferma.
+
+--------------------------------------------------------------------------------------------
+ GENTE DE LA CALLE (vecinos y heridos; se pueden repartir 3-4 voces)   (32 líneas)
+ Voz sugerida: Variadas: adultos asustados, heridos con voz débil, gente que corre. Voces distintas por tipo.
+--------------------------------------------------------------------------------------------
+  · calle · corriendo
+    calle_01       [NUEVA] ¡No sé! ¡Solo corré!
+    calle_02       [NUEVA] ¡Algo explotó! ¡No me preguntes!
+    calle_03       [NUEVA] ¡Salí de acá! ¡Vienen por todos lados!
+    calle_04       [NUEVA] ¡No te quedes parado! ¡CORRÉ!
+  · calle · perdidos
+    calle_05       [NUEVA] No sé… había humo y de pronto todos gritaban.
+    calle_06       [NUEVA] Nadie sabe nada. Dicen que la radio no responde.
+    calle_07       [NUEVA] ¿Tenés señal? Yo no puedo llamar a nadie.
+  · calle · HERIDOS
+    calle_08       [NUEVA] Me caí… no vi qué pasó… ayuda…
+    calle_09       [NUEVA] Me duele la pierna… no sé qué fue.
+    calle_10       [NUEVA] No… no recuerdo. Estaba comprando pan…
+    calle_11       [NUEVA] No siento la pierna… por favor, no me dejes acá.
+    calle_12       [NUEVA] Se llevaron a mi hija… ¿la viste? Tenía una campera roja…
+  · calle · mirando
+    calle_13       [NUEVA] Estalló todo de golpe. Nadie sabe qué fue.
+    calle_14       [NUEVA] Yo solo miro… no entiendo nada.
+  · calle · de duelo
+    calle_15       [NUEVA] No… no se mueve… despertate, por favor…
+    calle_16       [NUEVA] Déjenme. No me voy a ir sin él.
+    calle_17       [NUEVA] Estábamos cruzando… y de golpe… ay, Dios…
+  · calle · familias
+    calle_18       [NUEVA] ¡Mi hijo! ¡Pegate a mí! ¡No lo sueltes!
+    calle_19       [NUEVA] ¡Al sur, dicen que al sur hay camiones!
+  · calle · ayudando a un herido
+    calle_20       [NUEVA] Quedate conmigo… ya viene alguien, ya viene…
+    calle_21       [NUEVA] No lo muevas, tiene la pierna mal. Quedate quieto.
+    calle_22       [NUEVA] Pedí ayuda a todos y nadie para… ¿vos sabés algo de primeros auxilios?
+  · calle · sentados
+    calle_23       [NUEVA] Dejame un rato… solo necesito sentarme.
+    calle_24       [NUEVA] No puedo… no puedo respirar bien.
+    calle_25       [NUEVA] Mi casa está del otro lado… no sé cómo volver.
+  · calle · conversando
+    calle_26       [NUEVA] Dicen que cortaron todos los accesos.
+    calle_27       [NUEVA] Escuché que los militares están en la plaza.
+    calle_28       [NUEVA] Yo no me muevo de acá hasta que alguien nos diga qué pasa.
+  · calle · abrazados
+    calle_29       [NUEVA] Estamos bien… estamos bien… ya pasó.
+    calle_30       [NUEVA] Shhh… no mires. No mires.
+  · calle · con el celular
+    calle_31       [NUEVA] ¡No hay señal! ¡Nada! ¡Intento y intento!
+    calle_32       [NUEVA] ¡Atendé… atendé, por favor!
+
+============================================================================================
+ RESUMEN: 42 YA, 217 NUEVA, 1 REGRABAR
+============================================================================================

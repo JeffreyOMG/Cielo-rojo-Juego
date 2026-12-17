@@ -1,0 +1,18 @@
+v166 · Rendimiento del mall (cap. 2)
+- Nuevo: historias/refugio/cap2_la_plaza/mundo/00_rendimiento/01_agrupar_estatico.js (StaticBatch: fusiona lo estático por material/color/zona + atlas de carteles).
+- mall.show() esconde el exterior (carros/calles a 600+ m) y fusiona el mall. Puertas, llaves y hojas de vidrio quedan marcadas userData.dyn (no se fusionan).
+- Nuevo: motor/npc/05_lejos_fusionado.js + bloque en motor/main/03_loop.js: NPC quietos a >15 m se dibujan fusionados (solo cap 2: n.farBake).
+- Medido (llamadas de dibujo, peor vista del mall con NPC): 2504 -> 465. Diferencia visual con NPC lejanos fusionados: 0.0 %.
+- Para depurar: window.REFUGIO_NOBATCH = true desactiva la fusión.
+
+v167 · Distancia tipo juego (mall cap. 2)
+- Niebla del mall más cercana: 50 -> 300 m (antes 70 -> 420). Lo lejano se difumina hacia el color de la niebla.
+- El «detalle» (carteles, muebles, adornos < 2.4 m) se esconde a más de 150 m (world.detailDist); todo bloque más lejos que la niebla se esconde.
+
+v168 · Tarima de la Plaza de las Flores: disco liso cafe -> tablones de madera con vetas, borde oscuro y aro claro.
+
+v169 · Locales con vida: foco colgado, alfombras, carteles, ropa tendida, mochilas, faroles, suero/monitores, cajas, plantas, pizarra de trueque. Ala oeste: gente en 1 de cada 2 locales (antes 1 de cada 3). Todo estatico (se funde en StaticBatch).
+
+v170 · MISIONES del mall (cap. 2): 3 principales (fiebre de Benja, luz para el refugio, la otra voz) + 4 favores (Rosa, don Aurelio, cocinero, Mariela/Julian). Para cerrar el capitulo: las 3 principales + 2 favores. Nuevo: trama/04_decision/06_misiones_del_refugio.js · prueba: node docs/herramientas/prueba_misiones.js · DATA.rooms en el mundo.
+
+v171 · EL APAGON (acto II del mall): al cerrar las misiones, Laura recibe a Fede y se corta la luz (world.blackout). Entran Sombras (persiguen en atrio/explanada, la linterna de frente las encandila, no entran a luces rojas, si te alcanzan te llevan a la ultima luz segura). Hay que salir a la explanada, juntar 3 bidones, cargar y arrancar el camion generador (3 tirones, olas de sombras) y volver con el sargento (confiesa: el refugio es un cebo). Nuevo: trama/04_decision/07_el_apagon.js · API world.blackout en 07_cierre. Prueba: node docs/herramientas/prueba_misiones.js

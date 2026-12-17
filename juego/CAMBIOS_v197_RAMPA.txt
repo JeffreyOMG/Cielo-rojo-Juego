@@ -1,0 +1,1 @@
+v197 · Rampa de carros del sótano a la avenida sur (mundo/06_interior/30_sotano.js). Pruebas OK. Sin ver en navegador; la rampa no sale en el mapa.

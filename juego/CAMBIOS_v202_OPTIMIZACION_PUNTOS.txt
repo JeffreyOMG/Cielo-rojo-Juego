@@ -1,0 +1,5 @@
+v202 · OPTIMIZACIÓN de los puntos de misión (sin cambios visibles)
+· Puntos en pantalla: el texto, la clase, el icono y la rotación solo se escriben en el DOM cuando cambian; la posición, solo si se movió más de 0,5 px. Sin Set ni funciones nuevas por fotograma.
+· Rombos de los NPC: se apagan con un sello de fotograma en vez de recorrer un Set; anillos de objetos: solo los visibles, con bucle for.
+· Mapa: la lista de ◆ se reutiliza y el transform solo se recalcula si cambió el zoom o los puntos (antes: querySelectorAll + setAttribute en cada fotograma).
+· Prueba prueba_misiones.js: 7/7 + sótano, sin errores, guía OK.

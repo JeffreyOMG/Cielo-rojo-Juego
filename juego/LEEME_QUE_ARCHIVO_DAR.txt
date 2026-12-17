@@ -1,0 +1,199 @@
+==========================================================================================
+ REFUGIO YA  ·  GUÍA: QUÉ ARCHIVO DARLE A LA IA PARA CADA CAMBIO
+==========================================================================================
+
+IDEA GENERAL
+  Todo está dividido en archivos chicos (~5 KB), ordenados por HISTORIA > CAPÍTULO > tema.
+  Para pedir un cambio NO mandes el zip: mandá solo la carpeta o el archivo que indica la tabla
+  (más docs/CONTEXTO_IA.md si es una conversación nueva). La IA te devuelve solo los archivos tocados:
+  los copiás encima (misma ruta, mismo nombre) y abrís JUGAR_REFUGIO_YA.bat, que arma todo solo.
+  Si querés comprobar que no hay errores antes de jugar: COMPILAR.bat.
+
+LOS 3 ZIPS (v152, vigente en v162)  ← el flujo de trabajo
+  python empaquetar_capitulo.py todo   (o EMPAQUETAR_CAPITULO.bat y escribí: todo)   deja en paquetes/:
+    REFUGIO_GENERAL_v162.zip              el proyecto COMPLETO (motor + cap. 1 + cap. 2). Para guardar/respaldar o abrir el juego.
+    REFUGIO_cap1_el_trebol_v162.zip       SOLO el capítulo 1 (+ mapa del motor + sus pruebas). Se lo pasás a la IA para cambios del cap. 1.
+    REFUGIO_cap2_la_plaza_v162.zip        SOLO el capítulo 2 (+ mapa del motor + sus pruebas). Se lo pasás a la IA para cambios del cap. 2.
+  Ciclo: pasás el zip del capítulo a otro chat → la IA devuelve SOLO los archivos que tocó → los copiás encima de tu proyecto
+         (misma ruta, se sobreescribe) → abrís JUGAR_REFUGIO_YA.bat (arma todo) → si todo anda, volvés a correr "todo" para tener los zips nuevos.
+  Un solo motor y un solo menú: los dos capítulos usan motor/ y la misma lista de capítulos (dist/capitulos.js). Cambiar un capítulo NO toca el otro.
+  Si el cambio es de motor/menú/ajustes/controles (no de un capítulo): dale la carpeta motor/ que corresponda (tabla de abajo), no el zip del capítulo.
+
+PASAR UN CAPÍTULO SOLO (v141)  ← lo más cómodo
+  1) Doble clic en EMPAQUETAR_CAPITULO.bat (o: python empaquetar_capitulo.py 2) y elegí el capítulo.
+  2) Sale paquetes/REFUGIO_<capitulo>.zip (el cap. 2 pesa ~70 KB, el cap. 1 ~300 KB). Ese es el único zip que le pasás a la IA.
+     Trae solo ese capítulo + el mapa del motor (CONTEXTO_IA.md, INDICE_FUNCIONES.txt) + LEEME_ESTE_PAQUETE.txt con las reglas.
+  3) La IA te devuelve solo los archivos que tocó: copialos encima de tu proyecto (misma ruta) y abrí JUGAR_REFUGIO_YA.bat.
+  Límites: el motor (motor/) NO viaja en ese zip; si el cambio es de motor (controles, menú, ajustes...) dale esa carpeta aparte
+  (tabla de abajo). El cap. 2 reutiliza los personajes del cap. 1 (la Sombra): tu proyecto ya lo tiene, no hace falta mandarlo.
+
+CÓMO ENCONTRAR ALGO RÁPIDO
+  1) INDICE_FUNCIONES.txt: lista de TODAS las funciones/secciones con su archivo y línea. Ctrl+F del nombre.
+  2) Cada archivo empieza con una etiqueta "contiene: ..." con lo que tiene adentro.
+  3) La tabla de abajo: "quiero cambiar X  ->  dale esta carpeta".
+
+CARPETAS
+  historias/refugio/                 la historia "REFUGIO YA" (otra historia futura = otra carpeta hermana)
+    historia.json                    título y sinopsis de la historia para el menú
+    cap1_el_trebol/                  Capítulo 1
+      capitulo.json                  MANIFIESTO del capítulo: título, página, fases del menú, finales, de qué personajes depende
+      mundo/NN_tema/                 el escenario 3D (súper, calle, bodega, avenida...)
+      trama/NN_tema/                 la historia en sí: misiones, eventos, celular, cinemáticas
+      personajes/                    quién aparece, dónde, ropa, rutas, la Sombra
+  motor/                             lo COMPARTIDO por todas las historias (jugador, controles, menú, ajustes, NPC...)
+                                     (las carpetas motor/xxx/ tienen fragmentos; los .js sueltos son archivos completos)
+  css/                               estilos de pantallas y HUD
+  docs/                              CONTEXTO_IA.md (para la IA) · CAMBIOS_Y_FUNCIONAMIENTO.md (historial, NO mandar)
+  dist/                              archivos ARMADOS por build.py (es lo que carga el juego). NO se editan ni se mandan.
+  motor/pagina.tpl.html              plantilla de las páginas. index.html, capitulo2.html... los GENERA build.py (no se editan)
+  version.txt                        número para el ?v= de los scripts (cache); build.py lo escribe en todas las páginas
+  paquetes/                          zips de un capítulo (los crea EMPAQUETAR_CAPITULO.bat)
+  build.py / COMPILAR.bat            unen los fragmentos en dist/ y regeneran INDICE_FUNCIONES.txt
+
+IMPORTANTE
+  - Los archivos dentro de mundo/ trama/ personajes/ y motor/xxx/ son FRAGMENTOS de un archivo más grande
+    (no corren solos). No les cambies el nombre ni el número del principio: el orden de unión es por ruta.
+  - Se pueden agregar archivos nuevos (ej. 05_mi_cosa.js dentro de una carpeta): se unen por orden de nombre.
+    Pedile a la IA "una parte nueva" en vez de mezclar cosas en un archivo existente.
+  - La primera línea "// ═══ ..." de cada fragmento es solo una etiqueta: no entra al juego.
+
+------------------------------------------------------------------------------------------
+ TABLA RÁPIDA: "QUIERO CAMBIAR..."  →  "DALE..."
+  (mundo/ y trama/ = carpetas dentro de historias/refugio/cap1_el_trebol/ · cada nombre con número es una CARPETA con archivos chicos)
+------------------------------------------------------------------------------------------
+ ESCENARIO / MUNDO
+  Autos de la calle, estacionados, tráfico ........ mundo/05_ciudad_carros_y_edificios  (+ motor/vehicles/ si es el diseño del auto)
+  Edificios, fachadas, farolas, fusión (merge) ..... mundo/05_ciudad_carros_y_edificios
+  Calle de inicio: árboles, nubes, bancos, mobiliario mundo/06_calzada_y_calle_de_inicio
+  Calzada, veredas, líneas, cruces ................ mundo/06_calzada_y_calle_de_inicio
+  Frente de vidrio, cartel verde, persiana ........ mundo/04_frente_vidrio_y_cartel  (+ trama/09 si cambia cuándo baja)
+  Interior del súper: piso, paredes, techo ........ mundo/03_piso_paredes_techo
+  Cajas registradoras ............................. mundo/07_cajas_registradoras  (+ trama/07 si es el cobro)
+  Góndolas, estantes, pirámide de latas ........... mundo/08_gondolas  (+ motor/products/ si son los productos)
+  Heladera de lácteos ............................. mundo/09_heladera_lacteos
+  Fiambrería / carnicería ......................... mundo/10_fiambreria_carniceria
+  Frutas y verduras ............................... mundo/11_frutas_y_verduras
+  Panadería / congelados / mascotas / secciones ... mundo/12_panaderia_congelados_mascotas
+  Entrada, carritos, canastas ..................... mundo/13_entrada_carritos
+  Bodega (estantes, pallets, puerta trasera) ...... mundo/14_bodega  (+ trama/09, 11 y 12 si cambian los eventos)
+  Callejón de atrás ............................... mundo/15_callejon_y_tiendas
+  Farmacia (interior, vitrina, cartel) ............ mundo/16_farmacia_interior  (+ trama/16 si es la misión)
+  Avenida, fuegos, calles laterales ............... mundo/17_avenida
+  Luces, cielo rojo, ambiente, setMood ............ mundo/18_iluminacion_y_cierre
+  Fuego y humo (llamas, brasas, humo que sube) .... motor/fire.js  (+ mundo/17_avenida si cambias dónde hay fuegos)
+  Helpers de construcción (box, label, hang) ...... mundo/02_utilidades
+  Efectos de pantalla (AO, bloom, sombras de contacto, rebote de luz, FXAA, desenfoque) .... motor/rtxlite.js  (+ motor/depthblur.js si falla y vuelve al desenfoque simple)
+ TRAMA / MISIONES (la historia en sí)
+  Celular (abrir/cerrar, apps, chat con Amor) ..... trama/03_telefono_base + trama/04_telefono_apps_y_chat
+  Clientes, escáner, cobrar en caja 3 ............. trama/07_caja3_clientes_y_cobro + trama/08_clientes_y_cajeros
+  Alerta, pánico, estampida, sombras, gente de calle, entrar a la bodega .. trama/09_alerta_panico_y_sombras
+  Calle de afuera: gente corriendo, heridos, muertos, sangre, objetos .... trama/09_alerta_panico_y_sombras/04_calle_de_afuera.js
+  La voz de Doña Rosa y la decisión de la puerta .. trama/10_puerta_voz_y_decision
+  Bodega: el refugio cae / la noche ............... trama/11_bodega_continuacion + trama/12_noche_en_la_bodega
+  Pistola: disparar, recargar, balas, herido ...... trama/13_disparar  (+ motor/pistol.js el modelo, motor/player/ la mano)
+  Linterna, pelea con el guardia, escape de la bodega  trama/14_linternas_y_escape_bodega  (+ motor/player/ la linterna en mano)
+  Inventario (barra 1-5, bolsillos, comer) y cajas de comida de la bodega ... trama/17_inventario  (+ motor/player/04_brazos.js la mano)
+  NPC que mienten (vecinos que son sombras en la persecución final) ......... trama/17_escena_del_bus/07_mentirosos.js  (+ 05_sombras.js)
+  Tutorial, objetivos, flecha guía ................ trama/15_tutorial_y_objetivos
+  Misión de la farmacia (Don Beto, medicamento) ... trama/16_farmacia_mision
+  Escena final del bus ............................ trama/17_escena_del_bus  (+ motor/vehicles/ el vehículo)
+  Audio, avisos, subtítulos (say / notify) ........ trama/02_audio_y_avisos
+  Rutas de los NPC (A*), utilidades ............... trama/05_utilidades_y_rutas
+ PERSONAJES
+  Quién aparece, dónde, ropa, rutas, peatones ..... personajes/
+  La Sombra (monstruo) ............................ personajes/
+  Cuerpo/cara/animación de cualquier NPC .......... motor/npc/
+ MOTOR / MENÚS / CONTROLES
+  Menú principal, partidas, pausa, intro .......... motor/menu/  (+ css/menu.css el aspecto)
+  Título, fases del menú, finales, página, intro de un capítulo / agregar un capítulo a la lista ... su capitulo.json (el menú NO se toca)
+  Sinopsis de la historia, cartel «Próximamente» .. historias/<historia>/historia.json
+  Ajustes y gráficos .............................. motor/settings/  (+ motor/main/)
+  Controles teclado/mando/táctil .................. motor/input/ + motor/touch.js
+  Jugador, cámara, manos, colisiones .............. motor/player/
+  Rendimiento / FPS / distancia de dibujado ....... motor/main/ + mundo/05 (fusión de edificios) + mundo/01 (lotes)
+  Luces puntuales (pool), resolución dinámica ..... motor/lightpool.js + motor/main/03_loop.js + mundo/18 (setZones)
+  HUD, vida, estado ............................... motor/vitals.js + css/refugio-ui.css
+  Aspecto de pantallas y HUD ...................... css/style.css, css/refugio-ui.css, css/menu.css
+  Pantalla de carga / HTML de la página ........... motor/pagina.tpl.html (index.html se genera); orden de scripts: la misma plantilla
+
+ REGLA DE ORO: si no sabés qué parte es, mandá la tabla de arriba + la descripción y la IA te dice cuál pedir;
+ o buscá una palabra con "Buscar en archivos" dentro de la carpeta capitulos/ (cada parte tiene una cabecera que explica qué contiene).
+
+------------------------------------------------------------------------------------------
+ AGREGAR UN CAPÍTULO NUEVO (u otra HISTORIA)  — sin tocar el motor (v141)
+------------------------------------------------------------------------------------------
+  1) Crear historias/refugio/cap3_nombre/{mundo,trama,personajes}/ con carpetas/archivos numerados (como el cap. 2).
+     (Otra historia distinta: historias/otra_historia/ con su historia.json y sus capítulos.)
+  2) Escribir historias/refugio/cap3_nombre/capitulo.json (campos en docs/CAPITULOS_MANIFIESTO.md; copiá el del cap. 2 y cambiá lo tuyo).
+  3) Abrir JUGAR_REFUGIO_YA.bat o COMPILAR.bat: build.py arma dist/, genera capitulo3.html y actualiza la lista del menú. Nada más.
+     Si el JSON tiene un error, COMPILAR.bat lo dice (archivo y línea) y el menú avisa en rojo que falta dist/capitulos.js.
+  El cartel «Próximamente» del cap. 3 (historia.json > capitulos_pendientes) se retira solo cuando existe el capítulo real.
+
+------------------------------------------------------------------------------------------
+ PESO POR CARPETA (para saber qué conviene mandar)
+------------------------------------------------------------------------------------------
+ historias/refugio/cap1_el_trebol/mundo/
+   01_base_y_estado/                         1 archivo(s)     2.2 KB
+   02_utilidades/                            1 archivo(s)     6.6 KB
+   03_piso_paredes_techo/                    1 archivo(s)     5.8 KB
+   04_frente_vidrio_y_cartel/                2 archivo(s)    10.9 KB
+   05_ciudad_carros_y_edificios/             3 archivo(s)    21.2 KB
+   06_calzada_y_calle_de_inicio/             2 archivo(s)    13.6 KB
+   07_cajas_registradoras/                   2 archivo(s)     8.3 KB
+   08_gondolas/                              1 archivo(s)     7.1 KB
+   09_heladera_lacteos/                      1 archivo(s)     2.3 KB
+   10_fiambreria_carniceria/                 1 archivo(s)     6.5 KB
+   11_frutas_y_verduras/                     1 archivo(s)     1.5 KB
+   12_panaderia_congelados_mascotas/         1 archivo(s)     3.6 KB
+   13_entrada_carritos/                      1 archivo(s)     1.8 KB
+   14_bodega/                                3 archivo(s)    15.0 KB
+   15_callejon_y_tiendas/                    1 archivo(s)     4.6 KB
+   16_farmacia_interior/                     4 archivo(s)    20.0 KB
+   17_avenida/                               2 archivo(s)    18.1 KB
+   18_iluminacion_y_cierre/                  1 archivo(s)     6.5 KB
+
+ historias/refugio/cap1_el_trebol/trama/
+   01_arranque_y_variables/                  1 archivo(s)     1.8 KB
+   02_audio_y_avisos/                        1 archivo(s)     3.1 KB
+   03_telefono_base/                         1 archivo(s)     2.3 KB
+   04_telefono_apps_y_chat/                  2 archivo(s)    14.5 KB
+   05_utilidades_y_rutas/                    1 archivo(s)     6.0 KB
+   06_interaccion_E_A/                       1 archivo(s)     1.4 KB
+   07_caja3_clientes_y_cobro/                3 archivo(s)    16.3 KB
+   08_clientes_y_cajeros/                    1 archivo(s)     5.6 KB
+   09_alerta_panico_y_sombras/               3 archivo(s)    17.2 KB
+   10_puerta_voz_y_decision/                 1 archivo(s)     5.7 KB
+   11_bodega_continuacion/                   1 archivo(s)     0.8 KB
+   12_noche_en_la_bodega/                    1 archivo(s)     3.2 KB
+   13_disparar/                              3 archivo(s)    18.7 KB
+   14_linternas_y_escape_bodega/                             5 archivo(s)    26.2 KB
+   15_tutorial_y_objetivos/                  2 archivo(s)     8.2 KB
+   16_farmacia_mision/                       2 archivo(s)     7.8 KB
+   17_escena_del_bus/                        5 archivo(s)    31.7 KB
+   18_bucle_y_cierre/                        1 archivo(s)     3.7 KB
+
+ historias/refugio/cap1_el_trebol/personajes/
+   01_clienta_de_la_caja_3.js                1 archivo         5.9 KB
+   02_encargado_de_la_bodega.js              1 archivo         5.5 KB
+   03_glow_halo_halo2.js                     1 archivo         4.2 KB
+
+ motor/
+   depthblur.js                              1 archivo         4.9 KB
+   input/                                    3 archivo(s)    15.4 KB
+   main/                                     3 archivo(s)    20.5 KB
+   menu/                                     6 archivo(s)    35.6 KB
+   npc/                                      4 archivo(s)    25.4 KB
+   pistol.js                                 1 archivo         6.2 KB
+   player/                                   4 archivo(s)    22.0 KB
+   products/                                 2 archivo(s)    13.4 KB
+   settings/                                 6 archivo(s)    39.2 KB
+   toon.js                                   1 archivo         6.0 KB
+   touch.js                                  1 archivo         4.1 KB
+   vehicles/                                 4 archivo(s)    25.4 KB
+   vitals.js                                 1 archivo         3.5 KB
+
+ Esto NO se manda nunca: dist/ (se regenera), docs/CAMBIOS_Y_FUNCIONAMIENTO.md (historial largo), assets/.
+
+CAPÍTULO 2: capitulo2.html (la genera build.py con el mundo/trama/personajes de historias/refugio/cap2_la_plaza). Ver historias/refugio/cap2_la_plaza/LEEME_CAPITULO.md.
+MANIFIESTOS (v141): cada capítulo declara lo suyo en su capitulo.json; ver docs/CAPITULOS_MANIFIESTO.md.
+AJUSTES nuevos (v140): Resolución 1080p/1440p/4K y pestaña SONIDO → ver docs/CAMBIOS_Y_FUNCIONAMIENTO.md (v140).

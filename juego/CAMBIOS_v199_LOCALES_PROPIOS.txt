@@ -1,0 +1,6 @@
+v199 · Locales propios: los 53 locales «genéricos» del mall (todos con el mismo cuarto: mostrador + cajas) ahora tienen interior propio según su nombre.
+  Cuartos nuevos: MODA, ZAPATERÍA, JUGUETES, HELADOS, LIBRERÍA, ÓPTICA, CELULARES, CAFÉ DEL ATRIO, DEPORTES, BANCO, CINE (taquilla, dulcería, lobby), GIMNASIO, BOLERA, HOGAR Y DECO, TIENDA DE CONVENIENCIA, LAVANDERÍA, BODEGA y TALLER.
+  Se dejaron igual los que ya estaban completos (dormitorios, enfermería, laboratorio, farmacia, radio, generadores, depósitos, cine/arcade/comidas/hiper/tecno temáticos del ala oeste, y todo el anexo «Plaza de las Américas»).
+  Sigue siendo kind 'shop' para el código (gente, misiones y pruebas no cambian); solo cambia el amoblado. Los puntos de fusibles, cobijas, latas y batería (TALLER, LAVANDERÍA, BODEGA) quedan libres.
+  Archivos: mundo/06_interior/31_mall_locales_propios.js (nuevo) y 02_mall_recorrible.js (llama a mallLookRoom).
+  Pruebas: prueba_misiones OK · prueba_puesto_de_control OK · prueba_mall_recorrible igual que v198 (solo falla «las 6 canchas», que ya fallaba) · recorrido de los 52 locales: puerta, vecino y puntos de misión alcanzables. Sin ver en navegador.

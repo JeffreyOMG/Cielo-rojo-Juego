@@ -1,0 +1,30 @@
+v192 · ENTRADAS NORTE (las 2 del plano del cliente)
+====================================================
+PEDIDO: las dos entradas del norte del plano no existían en el 3D. (Orden elegido: Entradas Norte → parqueadero subterráneo → pisos de arriba del anexo.)
+
+QUÉ SE HIZO
+- ENTRADA NORTE 1 (en el centro del tramo norte de GALERÍA NORTE, x −112) y ENTRADA NORTE 2 (GALERÍA NORESTE, x −32). Nuevo archivo mundo/06_interior/29_entrada_norte.js (nxEntradaNorte).
+- Cada una: la hilera de locales del extremo norte de la rotonda se abre 8 m en el centro (túnel z 70…76) → vestíbulo de 20 × 14 m (z 76…90, techo a 6,4 m, 6 luminarias emisivas) → fachada norte de vidrio con parteluces y un vano de 8 m con dos puertas de vidrio y dintel de latón.
+- Las puertas están SELLADAS (cadenas + letrero «CERRADO POR SEGURIDAD · NO SALIR») y llevan colisión: igual que el resto del mall, no se sale a la avenida. Ya no hay torres de la ciudad tapando la fachada.
+- Afuera (se ve, no se llega): pretil con el letrero grande «ENTRADA NORTE n», acera, marquesina de 2 columnas, 7 bolardos amarillos y 2 jardineras.
+- Adentro: 2 bancas, 4 materas, directorio, cajero ([E] funciona, se suma a G.data.cajeros), una guardia (NPC) que explica por qué está cerrada, rótulo colgante hacia el pasillo, franja de piso del color de la galería.
+- Solo planta baja: en los pisos 1 a 3 la hilera de locales de arriba sigue cerrada.
+- 07_exterior_bogota.js: las torres del perfil de la ciudad al norte se omiten cerca de las 2 entradas (se siguen consumiendo los rnd() para no mover las demás).
+- 21_mall_galerias.js: NORTE y NORESTE llevan entN (1 y 2); holeOf abre la hilera en i = 4; nxGaleria llama a nxEntradaNorte y guarda rec.entrada.
+- MAPA (08_mapa_del_mall.js): túnel + vestíbulo dibujados, rótulos «ENTRADA NORTE 1/2» con flecha roja entrando, sin árboles delante.
+- Efecto colateral: NORTE pierde 1 local (hoy 8) y NORESTE 2 (hoy 8) en planta baja, por el túnel.
+
+PRUEBAS
+- Nueva: docs/herramientas/prueba_entradas_norte.js → TODO OK (2 entradas, desde el atrio se llega a la boca del túnel, túnel y vestíbulo se caminan, paredes y vidrio frenan, las puertas sellan, ningún local tapa el túnel, guardia y cajero).
+- prueba_rotondas.js: la prueba de «sellado» ahora admite el túnel y el vestíbulo (pero sigue fallando si algo se escapa pasando las puertas) → TODO OK.
+- Siguen en TODO OK: anexo_plaza, anexo_completo, anexo_servicios, anexo_cajeros, anexo_vida, anexo_rotonda, anexo_alas, anexo_niveles, rotondas_niveles, rejilla_colisiones, misiones.
+- prueba_mall_recorrible.js: 1 falla («las 6 canchas… 5/6»), IGUAL en v191 (no es de esta versión).
+- prueba_agrupar_estatico.js: saltada (falta three en este entorno).
+
+NO VISTO
+- No se vio renderizado en un navegador: solo mapa (dibujado a imagen) y pruebas con la colisión real. Conviene recorrerlas: Atrio → GALERÍA NORTE / NORESTE → fuente del extremo norte → túnel → vestíbulo.
+
+PENDIENTE
+- Parqueadero subterráneo de autos (siguiente).
+- Pisos de arriba del anexo (después, por partes y midiendo FPS).
+- Si prefieres que las Entradas Norte SÍ den a la avenida, hay que quitar el sello de las puertas (T.solid del vano en 29_entrada_norte.js) y decidir qué hay afuera (la prueba de «sellado» ya lo contempla).

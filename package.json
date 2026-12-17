@@ -1,0 +1,62 @@
+{
+  "name": "cielo-rojo-3d",
+  "productName": "Cielo Rojo 3D",
+  "version": "0.208.0",
+  "description": "Cielo Rojo 3D · REFUGIO YA — juego 3D de supervivencia (Three.js), jugable sin internet.",
+  "main": "electron/main.js",
+  "author": "Sebas",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "compilar-juego": "python3 juego/build.py",
+    "exe:instalador": "electron-builder --win nsis --publish never",
+    "exe:portatil": "electron-builder --win portable --publish never",
+    "exe:carpeta": "electron-packager . \"Cielo Rojo 3D\" --platform=win32 --arch=x64 --out=salida-exe --overwrite --asar --ignore=\"^/(docs|salida-exe|\\.github|node_modules/\\.cache)\" --ignore=\"/juego/(docs|historias|motor/pagina\\.tpl\\.html|build\\.py|empaquetar_capitulo\\.py|servidor_nocache\\.py)\" --ignore=\"\\.(bat|py|md)$\" --ignore=\"CAMBIOS_\"",
+    "ofuscar": "node herramientas/ofuscar_para_exe.js ofuscar",
+    "ofuscar:restaurar": "node herramientas/ofuscar_para_exe.js restaurar",
+    "exe:protegido": "node herramientas/construir_exe_protegido.js ambas",
+    "exe:protegido:normal": "node herramientas/construir_exe_protegido.js normal",
+    "exe:protegido:lite": "node herramientas/construir_exe_protegido.js lite"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.0",
+    "electron-builder": "^26.0.0",
+    "javascript-obfuscator": "^4.1.1"
+  },
+  "build": {
+    "appId": "com.cielorojo3d.juego",
+    "productName": "Cielo Rojo 3D",
+    "directories": {
+      "output": "salida-exe"
+    },
+    "files": [
+      "electron/**",
+      "package.json",
+      "juego/**/*",
+      "!juego/docs/**",
+      "!juego/historias/**",
+      "!juego/**/*.{bat,py}",
+      "!juego/CAMBIOS_*",
+      "!juego/motor/pagina.tpl.html"
+    ],
+    "asar": true,
+    "compression": "maximum",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Cielo-Rojo-3D-Instalador-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Cielo-Rojo-3D-Portatil-${version}.${ext}"
+    }
+  }
+}

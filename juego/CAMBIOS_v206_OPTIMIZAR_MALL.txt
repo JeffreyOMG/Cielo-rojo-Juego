@@ -1,0 +1,10 @@
+v206 · OPTIMIZAR EL MALL (menos llamadas de dibujo, mismo aspecto)
+Medido con docs/herramientas/medir_llamadas_mall.js (three.js real, sin GPU; 300 vistas al azar en las 4 plantas, con el recorte por distancia del motor):
+  llamadas de dibujo por vista  p50 653 → 466 (-29 %) · p90 1036 → 701 (-32 %) · máx 1409 → 934 (-34 %). Bloques fusionados 1977 → 1280. Triángulos totales iguales (1.901k).
+Cambios (todos en StaticBatch, activados solo para el mall con opciones; el resto y la prueba bit a bit de la v188 no cambian):
+ 1) toon2: los Toon lisos de DOBLE CARA pasan a color por vértice (material clonado con side = DoubleSide). Antes cada color era un bloque aparte: 329 → 126 bloques.
+ 2) cellT 24×28×9,4 m: los vidrios (mismo material, mezcla independiente del orden) se agrupan en zonas el doble de grandes.
+ 3) atlasBig: los carteles del atlas (≈2.000 triángulos en todo el mall) usan zonas de 72×80×18,8 m → la mitad de dibujos sin costo de triángulos.
+Archivos: mundo/00_rendimiento/01_agrupar_estatico.js, mundo/07_cierre/01_horizonte_animacion_y_api.js (llamada a StaticBatch.run con opciones), docs/herramientas/medir_llamadas_mall.js (nuevo).
+Pruebas: agrupar_estatico TODO OK · mall_interior OK · misiones sin errores · mall_recorrible igual que antes (sus «fallas» ya existían).
+No medido: FPS reales en GPU y aspecto en pantalla (el navegador sin pantalla se cayó por memoria). Si ves vidrios o carteles con mezcla rara, desactiva con { toon2:false, atlasBig:false, cellT:null } en la llamada de 01_horizonte_animacion_y_api.js.
